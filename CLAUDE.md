@@ -53,19 +53,25 @@ Richer + bluer than the original "quiet" spec, but NOT a full dark theme.
   reference, not default.)
 - **3D brand mark = live Three.js (WebGL)** — owner-approved exception to the no-library
   / ≤14KB-JS rule, for this hero component only. `assets/js/hero-mark.js` (ES module)
-  builds the BF arrows + ring as extruded `MeshPhysicalMaterial` glass with **iridescent
-  rainbow sheen** (palette exception — owner-approved); idle float + pointer-parallax
-  tilt; frozen first-frame on reduced-motion. Three.js r0.167 is **vendored locally** at
-  `assets/js/vendor/three.module.js` (NO runtime CDN). Colors are editable in hero-mark.js
-  → `ENV_SPOTS` (the reflected rainbow) + `MARK_COLOR`. Renders into `#hero-mark canvas`.
-  (Prior static-PNG/APNG mark kept in `/3D/` + `assets/img/brand/` for reference.)
+  builds the BF arrows + ring as extruded `MeshPhysicalMaterial` **blue-glass crystal**
+  (owner-approved): pale blue tint, polished clearcoat, partial transmission, light
+  iridescence reflecting a high-contrast dark env with a white key light. Idle float +
+  pointer-parallax tilt; frozen first-frame on reduced-motion. Three.js r0.167 is
+  **vendored locally** at `assets/js/vendor/three.module.js` (NO runtime CDN). Look is
+  editable in hero-mark.js → `MARK_COLOR` (tint) · `LIGHT_*` (3 white/cool fill lights) ·
+  `ENV_GRAD` + `buildEnv()` (reflections) · `shimmerMaterial()` (glass params). Renders
+  into `#hero-mark canvas`. Bump `hero-mark.js?v=N` in index.html after edits.
+  (Earlier rainbow-sheen version is in git history before `bfb8120`; static-PNG/APNG
+  mark kept in `/3D/` + `assets/img/brand/` for reference.)
 - **Body = light but richer**: `.section--tint` (soft #F4F9FE→paper gradient + faint
   azure corner accent) on alternating light sections for rhythm; icon tiles
   (`.card-icon`, 48px rounded square, rgba brand-blue bg, 1.5px line SVG) on
   differentiators/feature blocks. Cards stay opaque.
 - **Dark sections** stay exactly two in the body: FRA flagship + closing CTA.
-- **Clutch badge**: third-party brand mark — Clutch red `#E62415` stars are the ONE
-  sanctioned hue exception, badge only.
+- **Clutch badge**: third-party brand mark — Clutch red `#E62415` stars (and the red dot
+  in the logo) are the ONE sanctioned hue exception, badge only. Logo = official
+  `assets/img/brand/clutch-logo.png` (ink wordmark), no filter on the light hero;
+  whitened via `brightness(0) invert(1)` on dark variant B.
 - Expanding service panels section retained on Home ("What we do").
 
 ## Motion — orchestrated moments, sitewide
