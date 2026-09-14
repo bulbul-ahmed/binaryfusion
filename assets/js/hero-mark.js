@@ -1,27 +1,25 @@
 // =============================================================================
-//  HERO 3D MARK — Rainbow Shimmer Crystal (vanilla Three.js, vendored locally)
-//  Effects: idle float + pointer-parallax tilt + holographic iridescent sheen.
-//  Replaces the old static-PNG mark. transform/opacity only motion.
+//  HERO 3D MARK — Rainbow Prism Crystal (vanilla Three.js, vendored locally)
+//  Vivid spectral color via large-area colored lighting + iridescent surface.
+//  transform/opacity only motion; prefers-reduced-motion: static first frame.
 //
-//  >>> COLOR CONTROLS: edit ENV_SPOTS (the reflected rainbow) and MARK_COLOR
-//      below. Everything visible derives from those + the material params.
+//  >>> COLOR CONTROLS: LIGHT_* constants · ENV_GRAD stops · MARK_COLOR
 // =============================================================================
 import * as THREE from "/assets/js/vendor/three.module.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// --- EDIT ME: base mesh tint (white = let the env map do the coloring) -------
-const MARK_COLOR = 0xffffff;
+const MARK_COLOR = 0xc8e0ff; // pale blue-glass tint
 
-// --- EDIT ME: the reflected light sources = where the rainbow comes from ------
-// [x, y, radius, css-color] on a 512x256 canvas. Change colors here to recolor.
-const ENV_BASE = [[0, "#2a2f3a"], [0.5, "#171c25"], [1, "#0a0e15"]];
-const ENV_SPOTS = [
-  [256, 28, 86, "rgba(255,255,255,0.85)"], [54, 58, 96, "rgba(255,45,80,1)"],
-  [165, 42, 88, "rgba(255,158,30,1)"],     [262, 58, 84, "rgba(255,236,80,1)"],
-  [356, 46, 90, "rgba(50,230,115,1)"],     [452, 64, 98, "rgba(40,165,255,1)"],
-  [486, 150, 92, "rgba(175,75,255,1)"],    [100, 170, 96, "rgba(255,80,170,1)"],
-  [392, 184, 94, "rgba(50,205,255,1)"]
+// Simple white lights — roughness=0 so env map handles specular; lights provide diffuse fill
+const LIGHT_RED    = { color: 0xffffff, intensity:  6.0, pos: [-5,  8, 8] };
+const LIGHT_TEAL   = { color: 0xddeeff, intensity:  5.0, pos: [ 5,  5, 8] };
+const LIGHT_VIOLET = { color: 0xaabbcc, intensity:  3.0, pos: [ 0, -6, 5] };
+
+// Bright env for sharp mirror-like glass reflections
+const ENV_GRAD = [
+  [0.00, "#b0c4d8"], [0.25, "#e8f4ff"], [0.50, "#ffffff"],
+  [0.75, "#e0eeff"], [1.00, "#b0c4d8"],
 ];
 
 (async () => {
@@ -29,7 +27,6 @@ const ENV_SPOTS = [
   if (!wrap) return;
   const canvas = wrap.querySelector("canvas");
 
-  // ---- Logo outline = the two BF arrow paths + the outer ring ----------------
   const ARROW_PATHS = [
     "M359.8,429l-51.1,52.2c-8.2,8.4-22.4,2.6-22.4-9.1l0,0c0-3.4,1.3-6.7,3.7-9.2l37.5-38.3L280,405.4l19.8-20.2l55.3,22.4c3.2,1.3,5.9,3.6,7.3,6.7C364.6,419.4,363.5,425.2,359.8,429z",
     "M281,441.7l50.8-51.9c2.4-2.4,3.9-5.7,4-9.1c0.1-5.6-3.2-10.4-8.2-12.4l-51.3-20.8c-8.6-3.5-18,2.9-18,12.2l0,0c0,5.3,3.2,10.1,8.2,12.1l33.2,13.5l-37.5,38.3c-2.4,2.5-3.7,5.7-3.7,9.2l0,0C258.6,444.3,272.8,450.1,281,441.7z"
@@ -53,6 +50,7 @@ const ENV_SPOTS = [
     }
     return pts;
   }
+
   function buildShapes() {
     const { cx, cy, scale } = PATH_CENTER;
     return ARROW_PATHS.map(d => {
@@ -66,35 +64,66 @@ const ENV_SPOTS = [
     });
   }
 
-  // ---- Environment map = what the crystal reflects (the rainbow source) ------
   function buildEnv(renderer) {
-    const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+    const W = 2048, H = 1024;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
     const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 0, 256);
-    ENV_BASE.forEach(([s, col]) => g.addColorStop(s, col));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 256);
-    for (const [x, y, r, col] of ENV_SPOTS) {
-      const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
-      rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, 512, 256);
-    }
+
+    // Near-black base — high contrast so polished glass shows sharp reflections
+    ctx.fillStyle = "#0a0f18";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle blue-teal band for colored tints in glass reflections
+    const hGrad = ctx.createLinearGradient(0, 0, W, 0);
+    ENV_GRAD.forEach(([s, col]) => hGrad.addColorStop(s, col));
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, W, H * 0.55);
+    ctx.globalAlpha = 1.0;
+
+    // Main key light — very bright, toward camera (+Z = u≈0.75)
+    const kg = ctx.createRadialGradient(W*0.75, H*0.08, 0, W*0.75, H*0.08, W*0.18);
+    kg.addColorStop(0, "rgba(255,255,255,1.0)");
+    kg.addColorStop(0.4, "rgba(255,255,255,0.6)");
+    kg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = kg; ctx.fillRect(0, 0, W, H);
+    // Cool fill — left side
+    const kg2 = ctx.createRadialGradient(W*0.20, H*0.15, 0, W*0.20, H*0.15, W*0.10);
+    kg2.addColorStop(0, "rgba(180,220,255,0.8)");
+    kg2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = kg2; ctx.fillRect(0, 0, W, H);
+
     const tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
     tex.colorSpace = THREE.SRGBColorSpace;
+
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const rt = pmrem.fromEquirectangular(tex);
-    tex.dispose(); pmrem.dispose();
-    return rt.texture;
+    pmrem.compileEquirectangularShader();
+    const envMap = pmrem.fromEquirectangular(tex).texture;
+    tex.dispose();
+    pmrem.dispose();
+    return envMap;
   }
 
-  function shimmerMaterial({ roughness, transmission, envMapIntensity, iridescenceIOR }) {
+  // roughness:0.36 = wide specular lobes — each colored point light spreads across
+  // ~35% of surface, so 3 lights together cover the full mark in distinct hues.
+  // (roughness:0.08 = 1-pixel dots from each light, completely invisible in practice)
+  function shimmerMaterial({ envMapIntensity, iridescenceIOR }) {
     return new THREE.MeshPhysicalMaterial({
-      color: MARK_COLOR, metalness: 0, roughness, ior: 1.7,
-      transmission, thickness: 1.2,
-      clearcoat: 0.1, clearcoatRoughness: 0.1,
-      iridescence: 1.0, iridescenceIOR,
-      iridescenceThicknessRange: [200, 560],
-      envMapIntensity, transparent: true
+      color: MARK_COLOR,
+      metalness: 0.25,
+      roughness: 0.02,
+      ior: 1.52,
+      transmission: 0.35,
+      thickness: 3.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.0,
+      iridescence: 0.8,
+      iridescenceIOR,
+      iridescenceThicknessRange: [120, 480],
+      envMapIntensity,
+      transparent: true,
     });
   }
 
@@ -103,8 +132,9 @@ const ENV_SPOTS = [
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(W(), H(), false);
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // LinearToneMapping + exposure 1.0: preserves hue saturation, prevents white clips
+  renderer.toneMapping = THREE.LinearToneMapping;
+  renderer.toneMappingExposure = 1.3;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -115,13 +145,13 @@ const ENV_SPOTS = [
 
   const pivot = new THREE.Group();
   const group = new THREE.Group();
-  const extrude = { depth: 1.15, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.36, bevelSegments: 2, steps: 1, curveSegments: 7 };
+  const extrude = { depth: 1.4, bevelEnabled: true, bevelThickness: 0.50, bevelSize: 0.46, bevelSegments: 5, steps: 1, curveSegments: 8 };
 
-  const glassMat = shimmerMaterial({ roughness: 0.14, transmission: 0.16, envMapIntensity: 3.0, iridescenceIOR: 1.8 });
-  const ringMat = shimmerMaterial({ roughness: 0.10, transmission: 0.10, envMapIntensity: 3.4, iridescenceIOR: 1.85 });
+  const glassMat = shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
+  const ringMat  = shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
 
   buildShapes().forEach(sh => group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extrude), glassMat)));
-  group.add(new THREE.Mesh(new THREE.TorusGeometry(5.11, 0.4, 28, 180), ringMat));
+  group.add(new THREE.Mesh(new THREE.TorusGeometry(5.11, 0.42, 36, 220), ringMat));
 
   const box = new THREE.Box3().setFromObject(group);
   group.position.sub(box.getCenter(new THREE.Vector3()));
@@ -129,12 +159,21 @@ const ENV_SPOTS = [
   pivot.add(group);
   scene.add(pivot);
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(5, 8, 10); scene.add(key);
-  const fill = new THREE.PointLight(0xffffff, 28, 90); fill.position.set(7, -2, 7); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xeaf4ff, 0.8); rim.position.set(-7, -4, -6); scene.add(rim);
-  scene.add(new THREE.AmbientLight(0xaeb8c6, 0.25));
+  // White key — provides crisp edge highlights, makes glass look shiny
+  const key = new THREE.DirectionalLight(0xffffff, 2.5);
+  key.position.set(3, 8, 6);
+  scene.add(key);
 
-  // ---- interaction + motion ----
+  // Triangle of vivid colored lights — Red/Teal/Violet from three directions
+  for (const { color, intensity, pos } of [LIGHT_RED, LIGHT_TEAL, LIGHT_VIOLET]) {
+    const pl = new THREE.PointLight(color, intensity, 60);
+    pl.position.set(...pos);
+    scene.add(pl);
+  }
+
+  // Soft blue ambient fill so dark areas aren't pure black
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
   let px = 0, py = 0;
   wrap.addEventListener("pointermove", (e) => {
     const r = wrap.getBoundingClientRect();
@@ -148,11 +187,13 @@ const ENV_SPOTS = [
     camera.aspect = W() / H(); camera.updateProjectionMatrix();
   }).observe(wrap);
 
-  // guaranteed first frame (so it never shows blank, even if rAF is slow)
-  renderer.render(scene, camera);
-  canvas.style.opacity = "1";
+  pivot.rotation.y = 0.55;
+  pivot.rotation.x = 0.20;
 
-  if (reduceMotion) return; // static, no loop
+  renderer.render(scene, camera);
+  canvas.style.setProperty("opacity", "1", "important");
+
+  if (reduceMotion) return;
 
   let t = 0;
   function tick() {
@@ -165,4 +206,4 @@ const ENV_SPOTS = [
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-})();
+})().catch(err => { window.__bfError = err.message; });
