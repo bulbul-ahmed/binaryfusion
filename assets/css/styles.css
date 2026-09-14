@@ -574,7 +574,7 @@ a:hover { text-decoration: underline; }
 .hero--b.hero--light .clutch-num { color: var(--ink); }
 .hero--b.hero--light .clutch-txt { color: var(--slate); }
 .hero--b.hero--light .clutch-div { background: rgba(11, 18, 32, 0.14); }
-.hero--b.hero--light .clutch-logo { filter: invert(1); }
+.hero--b:not(.hero--light) .clutch-logo { filter: brightness(0) invert(1); }
 /* secondary button → light (border ink) instead of dark glass */
 .hero--b.hero--light .btn--secondary {
   background: transparent;
@@ -604,7 +604,7 @@ a:hover { text-decoration: underline; }
 .clutch-div { width: 1px; align-self: stretch; margin: 2px 2px; background: rgba(255, 255, 255, 0.18); }
 .clutch-txt { font-size: 14px; color: rgba(250, 250, 247, 0.7); }
 .clutch-txt strong { color: #fff; font-weight: 600; }
-.clutch-logo { height: 17px; width: auto; display: block; }
+.clutch-logo { height: 17px; width: auto; display: block; }  /* official Clutch PNG — ink wordmark, whitened on the dark hero variant */
 
 /* Animated brand mark — pure CSS/SVG, transform + opacity only */
 .brandstage {
