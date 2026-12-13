@@ -455,6 +455,59 @@
       .js .feat-browser, .js .feat-phone-wrap { opacity: 1; transform: none; transition: none; }
     }
 
+    /* ===== Featured work — T-Ranz (light variant, mirrored: visual left) ===== */
+    .feat--light { grid-template-columns: 1.08fr 0.92fr; }
+    .feat--light .feat-visual { order: -1; }
+    .feat--light .feat-visual::before { content: none; } /* brand glow is dark-section only */
+    .feat--light .eyebrow { color: var(--slate); }
+    .feat--light .feat-logo { border: 1px solid var(--border); }
+    .feat--light .feat-sub, .feat--light .feat-stat span { color: var(--slate); }
+    .feat--light .feat-stat strong { color: var(--ink); }
+    .feat--light .feat-chip { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .feat--light .feat-chip svg { color: var(--brand-blue); }
+    .feat--light .feat-actions .arrow-link { color: var(--accent-text); }
+    .feat--light .feat-cta { border: 1px solid var(--brand-blue); }
+    .feat--light .feat-phone-wrap { left: auto; right: -26px; }
+    /* real customer site, slow auto-pan (reuses the sitewide autopan moment) */
+    .feat-browser.tz-pan .autopan { aspect-ratio: 16 / 11; container-type: size; }
+    .feat-browser.tz-pan .autopan-media { position: absolute; animation: autopan 30s ease-in-out infinite; }
+    .feat-browser.tz-pan:hover .autopan-media { animation-play-state: paused; }
+
+    /* booking-flow rail — quote → reservation → charter, lights up in sequence */
+    .tz-flow {
+      position: absolute; z-index: 3; top: -24px; left: 24px;
+      display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px; list-style: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap;
+    }
+    .tz-step { display: inline-flex; align-items: center; gap: 8px; opacity: 0.35; animation: tz-s1 9s ease-in-out infinite; }
+    .tz-step b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-blue); color: #fff; font-size: 11px; font-weight: 600; }
+    .tz-step:nth-of-type(2) { animation-name: tz-s2; }
+    .tz-step:nth-of-type(3) { animation-name: tz-s3; }
+    .tz-line { width: 24px; height: 2px; border-radius: 2px; background: rgba(11,18,32,0.10); overflow: hidden; }
+    .tz-line i { display: block; height: 100%; background: var(--brand-blue); transform: scaleX(0); transform-origin: 0 50%; animation: tz-l1 9s ease-in-out infinite; }
+    .tz-line:nth-of-type(2) i { animation-name: tz-l2; }
+    .tz-flow:hover .tz-step, .tz-flow:hover .tz-line i { animation-play-state: paused; }
+    @keyframes tz-s1 { 0% { opacity: 0.35; } 4%, 94% { opacity: 1; } 100% { opacity: 0.35; } }
+    @keyframes tz-s2 { 0%, 33% { opacity: 0.35; } 37%, 94% { opacity: 1; } 100% { opacity: 0.35; } }
+    @keyframes tz-s3 { 0%, 66% { opacity: 0.35; } 70%, 94% { opacity: 1; } 100% { opacity: 0.35; } }
+    @keyframes tz-l1 { 0%, 8% { transform: scaleX(0); opacity: 1; } 33%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+    @keyframes tz-l2 { 0%, 41% { transform: scaleX(0); opacity: 1; } 66%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+    .js .tz-flow { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease 0.35s, transform 0.5s ease 0.35s; }
+    .reveal.is-in .tz-flow { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .feat--light { grid-template-columns: 1fr; }
+      .feat--light .feat-phone-wrap { right: -8px; }
+      .tz-flow { left: 8px; font-size: 12px; padding: 8px; }
+      .tz-line { width: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feat-browser.tz-pan .autopan-media { animation: none; }
+      .tz-step { animation: none; opacity: 1; }
+      .tz-line i { animation: none; transform: none; }
+      .js .tz-flow { opacity: 1; transform: none; transition: none; }
+    }
+
     /* ===== Process — clean CSS rail (thick, rounded, gradient) + dot pop ===== */
     .proc-rail {
       position: absolute; top: 12px; left: 0; width: 100%; height: 7px;
@@ -1118,6 +1171,62 @@
       </div>
     </section>
 
+    <!-- Section 4b — T-Ranz featured work (light, mirrored; owner-requested second product feature) -->
+    <section class="section">
+      <div class="container reveal">
+        <div class="feat feat--light">
+          <div class="feat-copy">
+            <span class="eyebrow">Featured work · Transportation &amp; vehicle rental</span>
+            <img class="feat-logo" src="/assets/img/clients/t-ranz.webp" alt="T-Ranz Rentals" width="110" height="34" loading="lazy">
+            <h2>The operations platform behind a 107-vehicle rental fleet.</h2>
+            <p class="feat-sub">A self-drive vehicle rental system — customer booking, fleet management, and admin apps — built around how an Australian rental company actually runs, because nothing off the shelf could.</p>
+
+            <div class="feat-stats">
+              <div class="feat-stat"><strong>107</strong><span>vehicles in the fleet</span></div>
+              <div class="feat-stat"><strong>90+</strong><span>report-builder columns</span></div>
+              <div class="feat-stat"><strong>2023</strong><span>client since</span></div>
+            </div>
+            <!-- TODO: add T-Ranz outcome metric (bookings processed / admin hours saved) if T-Ranz will share -->
+
+            <div class="feat-chips reveal-group">
+              <span class="feat-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Seasonal rate engine</span>
+              <span class="feat-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Fleet management</span>
+              <span class="feat-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Admin apps for iOS &amp; Android</span>
+            </div>
+
+            <div class="feat-actions">
+              <a class="btn btn--primary feat-cta" href="/work/t-ranz/">Read the case study<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+              <a class="arrow-link" href="/contact/">Book an intro call</a>
+            </div>
+          </div>
+
+          <div class="feat-visual">
+            <ol class="tz-flow" aria-label="Quotes become reservations become charters">
+              <li class="tz-step"><b>1</b> Quote</li>
+              <li class="tz-line" aria-hidden="true"><i></i></li>
+              <li class="tz-step"><b>2</b> Reservation</li>
+              <li class="tz-line" aria-hidden="true"><i></i></li>
+              <li class="tz-step"><b>3</b> Charter</li>
+            </ol>
+            <figure class="frame feat-browser tz-pan">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="autopan">
+                <img class="autopan-media" src="/assets/img/work/tranz-site.jpg" alt="T-Ranz Rentals customer booking site — search widget and vehicle fleet" width="1440" height="1900" loading="lazy">
+              </div>
+            </figure>
+            <div class="feat-phone-wrap">
+              <div class="feat-phone">
+                <div class="feat-phone-screen">
+                  <img class="feat-screen" src="/assets/img/work/tranz-app-1.jpg" alt="T-Ranz Rentals mobile site — home" loading="lazy">
+                  <img class="feat-screen" src="/assets/img/work/tranz-app-2.jpg" alt="T-Ranz Rentals mobile site — booking search" loading="lazy">
+                  <img class="feat-screen" src="/assets/img/work/tranz-app-3.jpg" alt="T-Ranz Rentals mobile site — vehicle fleet" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Section 6 — Differentiators -->
     <section class="section section--tint">
