@@ -53,16 +53,20 @@ Richer + bluer than the original "quiet" spec, but NOT a full dark theme.
   reference, not default.)
 - **3D brand mark = live Three.js (WebGL)** — owner-approved exception to the no-library
   / ≤14KB-JS rule, for this hero component only. `assets/js/hero-mark.js` (ES module)
-  builds the BF arrows + ring as extruded `MeshPhysicalMaterial` **blue-glass crystal**
-  (owner-approved): pale blue tint, polished clearcoat, partial transmission, light
-  iridescence reflecting a high-contrast dark env with a white key light. Idle float +
-  pointer-parallax tilt; frozen first-frame on reduced-motion. Three.js r0.167 is
-  **vendored locally** at `assets/js/vendor/three.module.js` (NO runtime CDN). Look is
-  editable in hero-mark.js → `MARK_COLOR` (tint) · `LIGHT_*` (3 white/cool fill lights) ·
-  `ENV_GRAD` + `buildEnv()` (reflections) · `shimmerMaterial()` (glass params). Renders
-  into `#hero-mark canvas`. Bump `hero-mark.js?v=N` in index.html after edits.
-  (Earlier rainbow-sheen version is in git history before `bfb8120`; static-PNG/APNG
-  mark kept in `/3D/` + `assets/img/brand/` for reference.)
+  builds the BF arrows + ring as extruded `MeshPhysicalMaterial` **AI-core glass**
+  (owner-approved default, `STYLES.ai`): fully clear refracting glass (transmission 1,
+  light chromatic `dispersion` 5, faint iridescence) over a dark/white studio env, with
+  an azure light glowing from inside. Real refraction comes from a **hidden backdrop**
+  (`buildBackdrop()`: pale bg + brand-blue streaks + azure core) drawn ONLY into the
+  transmission pass via `onBeforeRender` colorWrite toggle — invisible on the page.
+  Idle float + pointer-parallax tilt; frozen first-frame on reduced-motion. Three.js
+  r0.167 **vendored locally** at `assets/js/vendor/three.module.js` (NO runtime CDN).
+  Look is editable in hero-mark.js → `STYLES.ai` · `realGlass()` · `STUDIO_GLASS_ENV` ·
+  `buildBackdrop()`. Renders into `#hero-mark canvas`. Bump `hero-mark.js?v=N` in
+  index.html after edits. Reference variants (not default) via `?mark=original`
+  (pale blue-glass crystal) · `crystal` · `frost` · `chrome` · `glass` · `prism`
+  (full rainbow — breaks the 3-blues rule, preview only). Static-PNG/APNG mark kept in
+  `/3D/` + `assets/img/brand/` for reference.
 - **Body = light but richer**: `.section--tint` (soft #F4F9FE→paper gradient + faint
   azure corner accent) on alternating light sections for rhythm; icon tiles
   (`.card-icon`, 48px rounded square, rgba brand-blue bg, 1.5px line SVG) on

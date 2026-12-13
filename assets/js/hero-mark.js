@@ -1,5 +1,5 @@
 // =============================================================================
-//  HERO 3D MARK — Rainbow Prism Crystal (vanilla Three.js, vendored locally)
+//  HERO 3D MARK — AI-core glass (vanilla Three.js, vendored locally)
 //  Vivid spectral color via large-area colored lighting + iridescent surface.
 //  transform/opacity only motion; prefers-reduced-motion: static first frame.
 //
@@ -8,6 +8,13 @@
 import * as THREE from "/assets/js/vendor/three.module.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// DEFAULT = "ai" (AI-core glass, owner-approved). Reference variants kept via
+// ?mark=original | crystal | frost | chrome | glass | prism
+const STYLE = (() => {
+  const s = new URLSearchParams(location.search).get("mark");
+  return ["original", "crystal", "frost", "chrome", "glass", "prism"].includes(s) ? s : "ai";
+})();
 
 const MARK_COLOR = 0xc8e0ff; // pale blue-glass tint
 
@@ -106,6 +113,167 @@ const ENV_GRAD = [
     return envMap;
   }
 
+  // Studio env for preview styles: dark base + horizon band + rectangular
+  // softboxes (rectangles give crisp, readable edge reflections on glass/metal).
+  function buildStudioEnv(renderer, { base, band, bandAlpha, boxes }) {
+    const W = 2048, H = 1024;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = base; ctx.fillRect(0, 0, W, H);
+    const v = ctx.createLinearGradient(0, 0, 0, H);
+    band.forEach(([s, col]) => v.addColorStop(s, col));
+    ctx.globalAlpha = bandAlpha; ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    for (const [x, y, w, h, col] of boxes) {
+      ctx.fillStyle = col;
+      ctx.fillRect(x * W, y * H, w * W, h * H);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const envMap = pmrem.fromEquirectangular(tex).texture;
+    tex.dispose(); pmrem.dispose();
+    return envMap;
+  }
+
+  // Preview styles. Each returns { arrows, ring, env, lights, exposure }.
+  // Colours stay inside brand: azure #00B1FF · blue #007ABF · deep #0046A6 · ink · white.
+  const STYLES = {
+    // 1 — True clear crystal: full transmission, blue depth in thick parts, sharp softbox edges
+    crystal: () => {
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff, metalness: 0, roughness: 0.0,
+        transmission: 1.0, thickness: 2.6, ior: 1.5,
+        attenuationColor: 0x3aa8ff, attenuationDistance: 9,
+        specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0,
+        envMapIntensity: 3.6,
+      });
+      return {
+        arrows: mat, ring: mat,
+        env: { base: "#05080f", bandAlpha: 0.35,
+          band: [[0, "#05080f"], [0.46, "#0046a6"], [0.52, "#007abf"], [1, "#05080f"]],
+          boxes: [[0.62, 0.08, 0.22, 0.16, "#ffffff"], [0.12, 0.18, 0.08, 0.30, "#e6f4ff"],
+                  [0.40, 0.70, 0.30, 0.05, "#9fd8ff"], [0.88, 0.30, 0.05, 0.25, "#ffffff"]] },
+        lights: [[0xffffff, 3.0, [-5, 8, 8]], [0xcfeaff, 2.0, [6, 2, 6]]],
+        exposure: 0.95,
+      };
+    },
+    // 2 — Frosted glass ring + solid brand-blue arrows with a soft inner glow
+    frost: () => ({
+      ring: new THREE.MeshPhysicalMaterial({
+        color: 0xf4faff, metalness: 0, roughness: 0.42,
+        transmission: 1.0, thickness: 1.6, ior: 1.45,
+        attenuationColor: 0xbfe6ff, attenuationDistance: 4,
+        clearcoat: 0.6, clearcoatRoughness: 0.35, envMapIntensity: 1.6,
+      }),
+      arrows: new THREE.MeshPhysicalMaterial({
+        color: 0x0058b0, metalness: 0.0, roughness: 0.22,
+        emissive: 0x007abf, emissiveIntensity: 0.35,
+        clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.9,
+      }),
+      env: { base: "#e9f3fc", bandAlpha: 0.6,
+        band: [[0, "#ffffff"], [0.5, "#cfe6f8"], [1, "#9fc4e4"]],
+        boxes: [[0.62, 0.10, 0.24, 0.18, "#ffffff"], [0.10, 0.20, 0.10, 0.26, "#ffffff"]] },
+      lights: [[0xffffff, 3.0, [-5, 8, 8]], [0x00b1ff, 6.0, [0, 0, 1.5]], [0xdcefff, 2.0, [5, -4, 6]]],
+      exposure: 1.0,
+    }),
+    // 3 — Polished blue-tinted chrome reflecting a blue studio
+    chrome: () => ({
+      ring: new THREE.MeshPhysicalMaterial({
+        color: 0xdbe9f7, metalness: 1, roughness: 0.07,
+        clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5,
+      }),
+      arrows: new THREE.MeshPhysicalMaterial({
+        color: 0x9ccff5, metalness: 1, roughness: 0.09,
+        clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6,
+      }),
+      env: { base: "#0b1220", bandAlpha: 1,
+        band: [[0, "#0b1220"], [0.38, "#0046a6"], [0.5, "#00b1ff"], [0.56, "#007abf"], [0.75, "#0b1220"], [1, "#05080f"]],
+        boxes: [[0.60, 0.06, 0.26, 0.14, "#ffffff"], [0.08, 0.14, 0.12, 0.10, "#ffffff"],
+                [0.30, 0.30, 0.04, 0.22, "#e6f4ff"], [0.85, 0.22, 0.03, 0.30, "#ffffff"]] },
+      lights: [[0xffffff, 2.0, [-5, 8, 8]]],
+      exposure: 1.1,
+    }),
+    // 4 — Real clear glass: full refraction of a hidden backdrop, dark/white studio edges
+    glass: () => {
+      const mat = realGlass({ dispersion: 0, ior: 1.5, thickness: 2.4, iridescence: 0 });
+      return { arrows: mat, ring: mat, env: STUDIO_GLASS_ENV,
+        backdrop: { streaks: false, core: 0 },
+        lights: [[0xffffff, 2.0, [-5, 8, 8]]], exposure: 1.0 };
+    },
+    // 5 — Prism: real glass + chromatic dispersion (rainbow fringes) + thin-film sheen
+    prism: () => {
+      const mat = realGlass({ dispersion: 24, ior: 1.9, thickness: 3.6, iridescence: 1.0, film: [80, 900] });
+      return { arrows: mat, ring: mat, env: STUDIO_GLASS_ENV,
+        backdrop: { streaks: true, core: 0 },
+        lights: [[0xffffff, 2.0, [-5, 8, 8]]], exposure: 1.0 };
+    },
+    // 6 — AI core: clear glass, light dispersion, azure light glowing from inside
+    ai: () => {
+      const mat = realGlass({ dispersion: 5, ior: 1.6, thickness: 2.8, iridescence: 0.3 });
+      return { arrows: mat, ring: mat, env: STUDIO_GLASS_ENV,
+        backdrop: { streaks: true, core: 1 },
+        lights: [[0xffffff, 2.0, [-5, 8, 8]], [0x00b1ff, 3.0, [0, 0, 3]]], exposure: 1.0 };
+    },
+  };
+
+  function realGlass({ dispersion, ior, thickness, iridescence, film = [200, 640] }) {
+    return new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, metalness: 0, roughness: 0,
+      transmission: 1, thickness, ior, dispersion,
+      attenuationColor: 0xdcefff, attenuationDistance: 14,
+      specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0,
+      iridescence, iridescenceIOR: 1.3, iridescenceThicknessRange: film,
+      envMapIntensity: 2.6,
+    });
+  }
+
+  // Studio for real glass: ink room, white softboxes + thin ink bars = crisp glass edges
+  const STUDIO_GLASS_ENV = { base: "#0b1220", bandAlpha: 0.7,
+    band: [[0, "#0b1220"], [0.46, "#3a5a80"], [0.5, "#ffffff"], [0.54, "#3a5a80"], [1, "#0b1220"]],
+    boxes: [[0.60, 0.06, 0.24, 0.16, "#ffffff"], [0.10, 0.12, 0.10, 0.22, "#ffffff"],
+            [0.34, 0.34, 0.02, 0.30, "#0b1220"], [0.78, 0.30, 0.02, 0.32, "#0b1220"],
+            [0.46, 0.18, 0.06, 0.06, "#ffffff"]] };
+
+  // Hidden backdrop: only drawn inside the transmission pass, so the glass has a
+  // real scene to refract (matches the hero's pale bg + azure glow). Invisible on page.
+  function buildBackdrop({ streaks, core }) {
+    const S = 1024, c = document.createElement("canvas"); // eslint-disable-line
+    c.width = c.height = S;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#f2f7fc"; ctx.fillRect(0, 0, S, S);
+    const g = ctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S*0.48);
+    g.addColorStop(0, "rgba(0,122,191,0.55)"); g.addColorStop(0.6, "rgba(0,177,255,0.22)"); g.addColorStop(1, "rgba(0,177,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    if (streaks) { // contrast edges for dispersion to split into spectra
+      ctx.save(); ctx.translate(S/2, S/2); ctx.rotate(-0.55);
+      [[-320, 8, "#ffffff"], [-250, 18, "#0046a6"], [-150, 6, "#ffffff"], [-40, 22, "#007abf"], [30, 6, "#ffffff"],
+       [120, 16, "#0046a6"], [200, 5, "#ffffff"], [300, 20, "#007abf"]]
+        .forEach(([x, w, col]) => { ctx.fillStyle = col; ctx.fillRect(x, -S, w, S * 2); });
+      ctx.restore();
+    }
+    if (core) {
+      const k = ctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S*0.34);
+      k.addColorStop(0, "rgba(255,255,255,1)"); k.addColorStop(0.3, "rgba(150,225,255,1)");
+      k.addColorStop(0.65, "rgba(0,177,255,0.9)"); k.addColorStop(1, "rgba(0,122,191,0)");
+      ctx.fillStyle = k; ctx.fillRect(0, 0, S, S);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), mat);
+    mesh.position.z = -5;
+    // draw colour only into the transmission render target, never the visible canvas
+    mesh.onBeforeRender = (r) => {
+      const inPass = r.getRenderTarget() !== null;
+      mat.colorWrite = inPass; mat.depthWrite = inPass;
+    };
+    return mesh;
+  }
+
   // roughness:0.36 = wide specular lobes — each colored point light spreads across
   // ~35% of surface, so 3 lights together cover the full mark in distinct hues.
   // (roughness:0.08 = 1-pixel dots from each light, completely invisible in practice)
@@ -141,14 +309,18 @@ const ENV_GRAD = [
   const camera = new THREE.PerspectiveCamera(34, W() / H(), 0.1, 100);
   camera.position.set(0, 0, 19.5);
 
-  scene.environment = buildEnv(renderer);
+  const preview = STYLE === "original" ? null : STYLES[STYLE]();
+
+  scene.environment = preview ? buildStudioEnv(renderer, preview.env) : buildEnv(renderer);
 
   const pivot = new THREE.Group();
   const group = new THREE.Group();
   const extrude = { depth: 1.4, bevelEnabled: true, bevelThickness: 0.50, bevelSize: 0.46, bevelSegments: 5, steps: 1, curveSegments: 8 };
+  if (preview) { extrude.bevelSegments = 8; extrude.curveSegments = 16; }
 
-  const glassMat = shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
-  const ringMat  = shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
+  const glassMat = preview ? preview.arrows : shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
+  const ringMat  = preview ? preview.ring   : shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
+  if (preview) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = preview.exposure; }
 
   buildShapes().forEach(sh => group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extrude), glassMat)));
   group.add(new THREE.Mesh(new THREE.TorusGeometry(5.11, 0.42, 36, 220), ringMat));
@@ -158,7 +330,15 @@ const ENV_GRAD = [
   group.scale.setScalar(0.92);
   pivot.add(group);
   scene.add(pivot);
+  if (preview && preview.backdrop) scene.add(buildBackdrop(preview.backdrop));
 
+  if (preview) {
+    for (const [color, intensity, pos] of preview.lights) {
+      const pl = new THREE.PointLight(color, intensity * 8, 60, 1.2);
+      pl.position.set(...pos);
+      scene.add(pl);
+    }
+  } else {
   // White key — provides crisp edge highlights, makes glass look shiny
   const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(3, 8, 6);
@@ -173,6 +353,7 @@ const ENV_GRAD = [
 
   // Soft blue ambient fill so dark areas aren't pure black
   scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+  }
 
   let px = 0, py = 0;
   wrap.addEventListener("pointermove", (e) => {
