@@ -51,3 +51,12 @@ below the fold):
 - [ ] `sitemap.xml`, `robots.txt`, `404.html` — build order step 8
 - [ ] Remaining copy-doc markers on unbuilt pages (case studies, services, How We
       Work, About, Contact) — logged when each page is built
+
+## Home — T-Ranz featured block (`/index.html`, Section 4b)
+
+- [ ] Outcome metric (bookings processed / admin hours saved) — copy doc `[FILL]`, if
+      T-Ranz will share
+- [ ] Admin platform screenshots (`tranz-dashboard`, `tranz-vehicles`, `tranz-report`) —
+      block currently shows public customer site captures (14 Dec 2026); swap or add
+      when owner supplies admin captures
+- [ ] `/work/t-ranz/` case study page not built yet — CTA links to it

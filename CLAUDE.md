@@ -79,6 +79,12 @@ Richer + bluer than the original "quiet" spec, but NOT a full dark theme.
   `assets/img/brand/clutch-logo.png` (ink wordmark), no filter on the light hero;
   whitened via `brightness(0) invert(1)` on dark variant B.
 - Expanding service panels section retained on Home ("What we do").
+- **T-Ranz featured block** (Home, right after FRA; owner-approved): light `.section`,
+  `.feat.feat--light` (FRA layout mirrored, visual left, no brand glow). Real customer-site
+  screenshots (`tranz-site.jpg` auto-pan in frame via `.tz-pan`, `tranz-app-1..3.jpg` in
+  phone). `.tz-flow` rail (Quote → Reservation → Charter, 9s opacity/scaleX loop, opaque
+  pill) is an owner-approved micro-motion for this block only. T-Ranz red/green stays
+  inside screenshots, never in section UI.
 
 ## Motion — orchestrated moments, sitewide
 
