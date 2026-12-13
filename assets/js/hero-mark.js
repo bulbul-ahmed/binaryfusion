@@ -1,5 +1,5 @@
 // =============================================================================
-//  HERO 3D MARK — AI-core glass (vanilla Three.js, vendored locally)
+//  HERO 3D MARK — Sapphire glass (vanilla Three.js, vendored locally)
 //  Vivid spectral color via large-area colored lighting + iridescent surface.
 //  transform/opacity only motion; prefers-reduced-motion: static first frame.
 //
@@ -9,11 +9,11 @@ import * as THREE from "/assets/js/vendor/three.module.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// DEFAULT = "ai" (AI-core glass, owner-approved). Reference variants kept via
-// ?mark=original | crystal | frost | chrome | glass | prism
+// DEFAULT = "sapphire" (deep brand-blue gem, smooth rounded edges — owner-approved).
+// Reference variants kept via ?mark=original | crystal | frost | chrome | glass | prism | ai
 const STYLE = (() => {
   const s = new URLSearchParams(location.search).get("mark");
-  return ["original", "crystal", "frost", "chrome", "glass", "prism"].includes(s) ? s : "ai";
+  return ["original", "crystal", "frost", "chrome", "glass", "prism", "ai"].includes(s) ? s : "sapphire";
 })();
 
 const MARK_COLOR = 0xc8e0ff; // pale blue-glass tint
@@ -115,7 +115,7 @@ const ENV_GRAD = [
 
   // Studio env for preview styles: dark base + horizon band + rectangular
   // softboxes (rectangles give crisp, readable edge reflections on glass/metal).
-  function buildStudioEnv(renderer, { base, band, bandAlpha, boxes }) {
+  function buildStudioEnv(renderer, { base, band, bandAlpha, boxes, soft = [] }) {
     const W = 2048, H = 1024;
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -128,6 +128,13 @@ const ENV_GRAD = [
     for (const [x, y, w, h, col] of boxes) {
       ctx.fillStyle = col;
       ctx.fillRect(x * W, y * H, w * W, h * H);
+    }
+    // soft elliptical lights: [cx, cy, rx, ry, "r,g,b", alpha] — feathered, no hard edges
+    for (const [cx, cy, rx, ry, rgb, a] of soft) {
+      ctx.save(); ctx.translate(cx * W, cy * H); ctx.scale(rx * W, ry * H);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.55, `rgba(${rgb},${a * 0.55})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
     }
     const tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -211,6 +218,30 @@ const ENV_GRAD = [
         backdrop: { streaks: true, core: 0 },
         lights: [[0xffffff, 2.0, [-5, 8, 8]]], exposure: 1.0 };
     },
+    // 7 — Sapphire: deep brand-blue gem, crisp chamfers, soft studio. No stripes, no dots.
+    sapphire: () => {
+      const gem = (att, dist) => new THREE.MeshPhysicalMaterial({
+        color: 0xffffff, metalness: 0, roughness: 0.03,
+        transmission: 1, thickness: 3, ior: 1.52,
+        attenuationColor: att, attenuationDistance: dist,
+        specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0.02,
+        envMapIntensity: 4.6,
+      });
+      return {
+        arrows: gem(0x1668e0, 4.2), ring: gem(0x2f9cf0, 5.5),
+        // full round-over: bevel spans nearly the whole edge, welded normals = no crease anywhere
+        extrude: { depth: 0.9, bevelThickness: 0.60, bevelSize: 0.44, bevelOffset: 0.02, bevelSegments: 28, curveSegments: 24 },
+        smooth: true,
+        env: { base: "#0b1220", bandAlpha: 1,
+          band: [[0, "#27405f"], [0.5, "#101b2e"], [1, "#05080f"]],
+          boxes: [[0.66, 0.20, 0.012, 0.22, "#ffffff"], [0.84, 0.16, 0.008, 0.26, "#ffffff"]],
+          soft: [[0.70, 0.12, 0.22, 0.22, "255,255,255", 1], [0.18, 0.22, 0.12, 0.28, "235,245,255", 1],
+                 [0.45, 0.02, 0.45, 0.12, "220,235,250", 0.9], [0.92, 0.55, 0.07, 0.22, "0,177,255", 0.7],
+                 [0.78, 0.36, 0.16, 0.14, "255,255,255", 0.55], [0.60, 0.26, 0.07, 0.10, "255,255,255", 1], [0.60, 0.62, 0.20, 0.06, "120,200,255", 0.5]] },
+        backdrop: { streaks: false, core: 0, sapphire: true },
+        lights: [], exposure: 1.05,
+      };
+    },
     // 6 — AI core: clear glass, light dispersion, azure light glowing from inside
     ai: () => {
       const mat = realGlass({ dispersion: 5, ior: 1.6, thickness: 2.8, iridescence: 0.3 });
@@ -240,7 +271,7 @@ const ENV_GRAD = [
 
   // Hidden backdrop: only drawn inside the transmission pass, so the glass has a
   // real scene to refract (matches the hero's pale bg + azure glow). Invisible on page.
-  function buildBackdrop({ streaks, core }) {
+  function buildBackdrop({ streaks, core, sapphire }) {
     const S = 1024, c = document.createElement("canvas"); // eslint-disable-line
     c.width = c.height = S;
     const ctx = c.getContext("2d");
@@ -248,6 +279,14 @@ const ENV_GRAD = [
     const g = ctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S*0.48);
     g.addColorStop(0, "rgba(0,122,191,0.55)"); g.addColorStop(0.6, "rgba(0,177,255,0.22)"); g.addColorStop(1, "rgba(0,177,255,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    if (sapphire) { // smooth light field: bright upper-left → azure → deep lower-right
+      const l = ctx.createLinearGradient(S*0.2, S*0.15, S*0.8, S*0.85);
+      l.addColorStop(0, "#ffffff"); l.addColorStop(0.45, "#9fdcff"); l.addColorStop(1, "#1a5fc0");
+      ctx.fillStyle = l; ctx.fillRect(0, 0, S, S);
+      const h = ctx.createRadialGradient(S*0.40, S*0.36, 0, S*0.40, S*0.36, S*0.30);
+      h.addColorStop(0, "rgba(255,255,255,0.95)"); h.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = h; ctx.fillRect(0, 0, S, S);
+    }
     if (streaks) { // contrast edges for dispersion to split into spectra
       ctx.save(); ctx.translate(S/2, S/2); ctx.rotate(-0.55);
       [[-320, 8, "#ffffff"], [-250, 18, "#0046a6"], [-150, 6, "#ffffff"], [-40, 22, "#007abf"], [30, 6, "#ffffff"],
@@ -316,13 +355,36 @@ const ENV_GRAD = [
   const pivot = new THREE.Group();
   const group = new THREE.Group();
   const extrude = { depth: 1.4, bevelEnabled: true, bevelThickness: 0.50, bevelSize: 0.46, bevelSegments: 5, steps: 1, curveSegments: 8 };
-  if (preview) { extrude.bevelSegments = 8; extrude.curveSegments = 16; }
+  if (preview) { extrude.bevelSegments = 8; extrude.curveSegments = 16; Object.assign(extrude, preview.extrude || {}); }
 
   const glassMat = preview ? preview.arrows : shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
   const ringMat  = preview ? preview.ring   : shimmerMaterial({ envMapIntensity: 12.0, iridescenceIOR: 1.38 });
   if (preview) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = preview.exposure; }
 
-  buildShapes().forEach(sh => group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extrude), glassMat)));
+  // ExtrudeGeometry is non-indexed (flat facets + hard creases). Weld coincident
+  // vertices and recompute normals so the surface shades as one continuous curve.
+  function weldSmooth(geo) {
+    const pos = geo.getAttribute("position"), map = new Map(), out = [], idx = [];
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const k = Math.round(x * 1e4) + "," + Math.round(y * 1e4) + "," + Math.round(z * 1e4);
+      let j = map.get(k);
+      if (j === undefined) { j = out.length / 3; map.set(k, j); out.push(x, y, z); }
+      idx.push(j);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    geo.dispose();
+    return g;
+  }
+
+  buildShapes().forEach(sh => {
+    let geo = new THREE.ExtrudeGeometry(sh, extrude);
+    if (preview && preview.smooth) geo = weldSmooth(geo);
+    group.add(new THREE.Mesh(geo, glassMat));
+  });
   group.add(new THREE.Mesh(new THREE.TorusGeometry(5.11, 0.42, 36, 220), ringMat));
 
   const box = new THREE.Box3().setFromObject(group);
