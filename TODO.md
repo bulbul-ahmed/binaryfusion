@@ -63,19 +63,28 @@ placeholder `<svg>` for the commented `<img>` and remove `hidden` from the wrapp
 
 ## Site-wide wiring
 
-- [ ] **Contact form endpoint** — `/contact/` form posts to `action="#"`; client-side
-      validation only, NOTHING is sent. Wire Formspree / HubSpot / own endpoint, then
-      restore a real success message in `contact/index.html` (`.form-status`) and drop
-      the `action === "#"` placeholder branch in `assets/js/main.js`.
-      Until then the form tells the visitor plainly that it is not connected and points
-      them at `sales@binary-fusion.com` (was a fake "message sent" confirmation).
-      No spam protection yet either — add a honeypot + rate limit with the endpoint.
+- [ ] **Contact form endpoint** — wired for Formspree, ONE step left: owner creates the
+      Formspree form (delivers to `sales@binary-fusion.com`), then set
+      `action="https://formspree.io/f/FORM_ID"` on the form in `contact/index.html`.
+      While `action="#"` nothing is sent and the form says so ("Your message was not sent").
+      Done 15 Dec 2026: `main.js` POSTs with `fetch` (15 s timeout, double-submit guard),
+      real "Message sent." line, "not sent" notice on any failure with answers kept,
+      honeypot `_gotcha`, `_subject`, `maxlength` limits, plain POST fallback without JS,
+      `formspree.io` added to the report-only CSP in `_headers`.
+      After the ID is in: send one real test from staging; confirm it lands in the inbox
+      (not spam); turn on Formspree's spam filter; drop the `url === "#"` branch in `main.js`.
+      Success/"not sent" wording is not in the copy doc — owner to confirm.
+      Step 1 on `/contact/` says "You get a confirmation immediately": the on-page line is
+      that confirmation; an email auto-reply to the visitor is a paid Formspree feature.
+      `main.js` is 13,999 B of the 14 KB budget — `?orbs=2x` review aid removed to fit;
+      analytics events will need another trim.
 - [ ] **Booking link** — "Book a 30-minute intro call" on `/contact/` is a `mailto:`;
       swap for Calendly (or similar). All other "Book" CTAs go to `/contact/`.
 - [ ] **Content review** — see `docs/content-review.md` for full findings, owner questions and
       remaining (non-quick-win) fixes.
 - [ ] **Privacy policy** (+ terms) — not in copy doc; needed before the form collects
       data (UK/EU GDPR, AU Privacy Act). Owner/legal to supply; add footer link.
+      Must name Formspree as the processor that receives form submissions.
 - [x] `sitemap.xml`, `robots.txt`, `404.html` built (404 copy not in doc — confirm).
 
 ## Case studies (`/work/*/`)

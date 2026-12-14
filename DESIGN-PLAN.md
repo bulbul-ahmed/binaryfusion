@@ -60,7 +60,7 @@
 Biased right, toward the screenshot side, so the capsule nav and chips have color to
 refract. Opacities .22–.32, blur 80px, `aria-hidden`, pure CSS, parent `overflow:hidden`.
 Closing CTA reprises orbs A+C over `--ink` at .12–.18 opacity.
-Review aid: `?orbs=2x` query param halves all three durations.
+Review aid `?orbs=2x` was removed from `main.js` (15 Dec 2026, JS budget); the `.orbs-2x` CSS class still works if added by hand in devtools.
 
 ## Load sequence (one-time, on first paint)
 

@@ -6,11 +6,6 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Review aid: ?orbs=2x halves atmosphere loop durations */
-  if (new URLSearchParams(location.search).get("orbs") === "2x") {
-    document.documentElement.classList.add("orbs-2x");
-  }
-
   /* Preview aid: ?hero=light shows the light hero variant for comparison */
   if (new URLSearchParams(location.search).get("hero") === "light") {
     var heroEl = document.querySelector(".hero--b");
@@ -249,16 +244,24 @@
     tick();
   }
 
-  /* Contact form — client-side validation (endpoint wired later) */
+  /* Contact form: validate, then POST to the form's action (Formspree) */
   var form = document.querySelector("form[data-validate]");
   if (form) {
-    var tried = false;
+    var tried = false, busy = false;
+    form.noValidate = true;   // no JS: browser validation stays on
     var check = function (el) {
       var field = el.closest(".form-field");
       var bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
       if (field) field.classList.toggle("is-invalid", bad);
       el.setAttribute("aria-invalid", bad ? "true" : "false");
       return !bad;
+    };
+    /* show "sent" or "not sent", never both */
+    var say = function (ok) {
+      form.querySelectorAll(".form-status").forEach(function (s) {
+        s.hidden = s.classList.contains("form-status--notice") === ok;
+        if (!s.hidden) s.focus();
+      });
     };
     /* After the first submit attempt, re-check each field as the visitor leaves it */
     form.addEventListener("focusout", function (e) {
@@ -271,13 +274,19 @@
         if (!check(el) && !firstBad) firstBad = el;
       });
       if (firstBad) { e.preventDefault(); firstBad.focus(); return; }
-      if (form.getAttribute("action") === "#") {
-        /* No endpoint wired yet: say so plainly rather than faking a success state.
-           The answers stay in the fields so the visitor can copy them into an email. */
-        e.preventDefault();
-        var status = form.querySelector(".form-status");
-        if (status) { status.hidden = false; status.focus(); }
-      }
+      var url = form.getAttribute("action");
+      if (url !== "#" && !window.AbortController) return;   // old browser: plain POST
+      e.preventDefault();
+      if (busy) return;
+      if (url === "#") return say(false);   // no endpoint yet: say so, never fake it
+      var btn = form.querySelector("[type=submit]"), label = btn.textContent;
+      var ac = new AbortController(), t = setTimeout(function () { ac.abort(); }, 15000);
+      busy = btn.disabled = true;
+      btn.textContent = "Sending\u2026";
+      fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: ac.signal })
+        .then(function (r) { if (!r.ok) throw 0; form.reset(); tried = false; say(true); })
+        .catch(function () { say(false); })   // failed or timed out: answers stay put
+        .then(function () { clearTimeout(t); busy = btn.disabled = false; btn.textContent = label; });
     });
   }
 
