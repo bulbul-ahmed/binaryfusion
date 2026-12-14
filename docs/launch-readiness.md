@@ -15,7 +15,7 @@ Not captured: page screenshots (the smoke test ran in hidden iframes; results ar
 **Changes since first review** (after merging `seo-perf-fixes`, re-checked on `main`):
 - B3 (release not consolidated) — **resolved**. One open point: `favicon.ico` on branch `v2-p0-fixes` is still not merged.
 - Google Fonts — **resolved**. Production pages make no third-party request; Inter is self-hosted with `OFL.txt`.
-- `_headers` and `_redirects` now exist on `main`. The redirect file still misses 12 old URLs (§5) and the CSP is still report-only with `'unsafe-inline'` scripts (§6).
+- `_headers` and `_redirects` now exist on `main`. The 12 missing redirects were added afterwards, so the file now matches §5.2. The CSP is still report-only with `'unsafe-inline'` scripts (§6).
 - Share images — now 1200×630 on every page. Three case studies still use FRA's image.
 - Lighthouse re-run: Home 64 → 76, FRA case study 94 → 98, Contact 98 → 99 (§3.7).
 - Duplicate `Article` schema created by the merge was removed (`234c84c`); `styles.css` cache version bumped to 16 (`289dc2c`).
@@ -25,7 +25,7 @@ Not captured: page screenshots (the smoke test ran in hidden iframes; results ar
 
 ## 1. Verdict: NO-GO
 
-The pages themselves are in good shape: all 18 load, no console errors, no broken links, no visible placeholders, identical header and footer everywhere, Lighthouse accessibility and SEO at 100. But the site cannot take a lead today. The contact form shows "sent" and throws the message away. There is no privacy policy, no chosen host and no deploy process, and the redirect file covers only half of the old URLs. The domain's email runs on the same shared server as the old site, so a careless cutover would stop mail. Client permissions and several published commercial terms are still unconfirmed. None of this is large work — most blockers are one decision plus an hour or two — but each one loses leads, rankings or client trust if skipped.
+The pages themselves are in good shape: all 18 load, no console errors, no broken links, no visible placeholders, identical header and footer everywhere, Lighthouse accessibility and SEO at 100. But the site cannot take a lead today. The contact form shows "sent" and throws the message away. There is no privacy policy, no chosen host and no deploy process, and `www` still needs a redirect to the apex at the host. The domain's email runs on the same shared server as the old site, so a careless cutover would stop mail. Client permissions and several published commercial terms are still unconfirmed. None of this is large work — most blockers are one decision plus an hour or two — but each one loses leads, rankings or client trust if skipped.
 
 Realistic path: about 2 working days of dev time once the owner answers the questions in §10.
 
@@ -46,7 +46,7 @@ Realistic path: about 2 working days of dev time once the owner answers the ques
 | B3 | ~~Release is not consolidated.~~ **Resolved 15 Dec.** `seo-perf-fixes` and the UX branches are merged; `main` is `aa9b043` and matches `origin/main`. Left: `v2-p0-fixes` (`favicon.ico`) is not merged — decide whether it ships. | `git log --graph main` | dev | done |
 | B4 | **No host, no deploy process, no exclusions.** `_headers` and `_redirects` are now in the repo (Netlify / Cloudflare Pages format), but no host is chosen, there is no build or CI step, and nothing keeps private files out. A plain "deploy the repo" would publish `docs/` (incl. the copy and strategy docs and every review), `CLAUDE.md`, `TODO.md`, `/3D/`, `tools/`, three preview pages and the 1.3 MB unbundled Three.js. | root listing; `TODO.md:122` | dev + business owner (host account) | 2–3 h |
 | B5 | **Email shares the old web server.** MX → `mail.binary-fusion.com` → `104.219.248.46`, a Namecheap shared-hosting machine (`server139.web-hosting.com`); SPF names the same IPs. If the hosting plan is cancelled or the `mail` record is touched during cutover, `sales@binary-fusion.com` stops receiving. | `docs/launch-readiness/dns-and-tls.txt` | business owner + dev | 1 h to plan; keep hosting or move mail first |
-| B6 | **Redirect map is incomplete and host rules are missing.** The live site has 23 URLs plus `/blog`. `_redirects` on `main` covers 11; 12 more would 404 after launch (11 return 200 today, `/blog` is an error page). `www` and apex both serve 200 today (no canonical host). | §5; `_redirects`; `live-site-headers.txt` | dev | 1 h |
+| B6 | **Host redirect rules are missing.** ~~Redirect map incomplete~~ — fixed 15 Dec: `_redirects` now holds all 23 rules (every old URL found, plus `/blog`). Still open: `www` and apex both serve 200 today, so the `www` → apex rule must be set at the host (§5.3), and the rules need testing once deployed (§11 step 4). Add any further old URLs from the Search Console export. | `_redirects`; §5; `live-site-headers.txt` | dev | 30 min at cutover |
 | B7 | **Client permissions not on file.** 11 client logos, real screenshots of FRA and T-Ranz, one client quote, and named integrations (UAEPass, DLD) are published. `TODO.md:34-36, 88` lists permissions as open. Five logos (Driveways, Aargon, dAtoComm, Yum2Go, Pediatric) sit under "Platforms live in production" with no case study. | §7 | business owner + clients | owner time |
 | B8 | **Unconfirmed commercial claims are live.** Price ranges, the two-week paid trial, the four-hour overlap guarantee, notice period and "Laravel Certified / AWS Certified" are rendered while the copy doc still marks them `[CONFIRM]`. Home says "6 core course modules"; the FRA case study lists 7. | §7.2; `TODO.md:92-103` | business owner | 30 min of answers; dev 30 min |
 
@@ -105,7 +105,7 @@ PASS / FAIL / UNKNOWN. UNKNOWN = needs owner information or access.
 |---|---|---|
 | Old site live at the domain | Yes | Laravel on PHP 8.3 behind Cloudflare; sets an `XSRF-TOKEN` cookie; loads GA4 `G-05P1NNTBSQ` and Crisp chat |
 | Old URL inventory | PASS (crawl) | 23 URLs found by crawling two levels; old `/sitemap.xml` is 404. Wayback Machine query failed (service error) — UNKNOWN whether older URLs exist |
-| Old → new 301 map complete | **FAIL** | `_redirects` on `main` covers 11 of 23 old URLs that need a rule; full map in §5 |
+| Old → new 301 map complete | PASS (untested) | `_redirects` on `main` has 23 rules covering every old URL found by the crawl, plus `/blog`. Not testable until deployed; Wayback and Search Console may still add URLs |
 | High-value old URLs without an equivalent | FLAG | 7 portfolio pages (Dosh Network, Caviar Dynasty, iScholaris, YahooEats, Trashy Tenant, Pediatric, Driveways) and 3 service pages (technical support, installation, consultation) have no new page; mapped to the nearest hub |
 | Apex vs www | **FAIL** today | both return 200. Decision: apex (matches every canonical); `www` → apex 301 needed |
 | http → https | PASS | `http://binary-fusion.com/` → 301 → https |
@@ -287,18 +287,18 @@ flowchart LR
 | `/portfolio-details-dosh-network` | `/work/` | yes | no equivalent |
 | `/portfolio-details-caviar-dynasty` | `/work/` | yes | no equivalent |
 | `/portfolio-details-ischolaris` | `/work/` | yes | no equivalent; closest theme is `/solutions/training-and-assessment-platforms/` — owner's call |
-| `/portfolio-details-yahooeats` | `/work/` | **missing** | no equivalent |
-| `/portfolio-details-trashy-tenant` | `/work/` | **missing** | no equivalent |
-| `/portfolio-details-pediatric` | `/work/` | **missing** | logo on Home, no case study |
-| `/portfolio-details-driveways` | `/work/` | **missing** | logo on Home, no case study |
-| `/software-development-details` | `/services/custom-software-development/` | **missing** | |
-| `/web-design-development-details` | `/services/custom-software-development/` | **missing** | |
-| `/app-development-details` | `/services/mobile-app-development/` | **missing** | |
-| `/ui-ux-details` | `/services/ui-ux-design/` | **missing** | |
-| `/technical-support-details` | `/services/` | **missing** | no equivalent |
-| `/installation-service-details` | `/services/` | **missing** | no equivalent |
-| `/consultation-service-details` | `/services/` | **missing** | no equivalent |
-| `/blog` | `https://blog.binary-fusion.com/` | **missing** | currently a 500 error page |
+| `/portfolio-details-yahooeats` | `/work/` | yes (added 15 Dec) | no equivalent |
+| `/portfolio-details-trashy-tenant` | `/work/` | yes (added 15 Dec) | no equivalent |
+| `/portfolio-details-pediatric` | `/work/` | yes (added 15 Dec) | logo on Home, no case study |
+| `/portfolio-details-driveways` | `/work/` | yes (added 15 Dec) | logo on Home, no case study |
+| `/software-development-details` | `/services/custom-software-development/` | yes (added 15 Dec) | |
+| `/web-design-development-details` | `/services/custom-software-development/` | yes (added 15 Dec) | |
+| `/app-development-details` | `/services/mobile-app-development/` | yes (added 15 Dec) | |
+| `/ui-ux-details` | `/services/ui-ux-design/` | yes (added 15 Dec) | |
+| `/technical-support-details` | `/services/` | yes (added 15 Dec) | no equivalent |
+| `/installation-service-details` | `/services/` | yes (added 15 Dec) | no equivalent |
+| `/consultation-service-details` | `/services/` | yes (added 15 Dec) | no equivalent |
+| `/blog` | `https://blog.binary-fusion.com/` | yes (added 15 Dec) | currently a 500 error page |
 
 Before launch, export the top pages and top linked pages from Search Console (last 16 months) and add any URL not in this table.
 

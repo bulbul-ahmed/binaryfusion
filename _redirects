@@ -10,7 +10,25 @@
 /portfolio-details-nstn              /work/pqm-nstn/                          301
 /portfolio-details-realbex           /work/realbex/                           301
 /portfolio-details-dosh-eats         /work/dosheats/                          301
-# No case study on the new site for these three yet -> case-study hub
+# No case study on the new site for these yet -> case-study hub.
+# Listed one by one so a future case study can take its own URL over.
 /portfolio-details-dosh-network      /work/                                   301
 /portfolio-details-caviar-dynasty    /work/                                   301
 /portfolio-details-ischolaris        /work/                                   301
+/portfolio-details-yahooeats         /work/                                   301
+/portfolio-details-trashy-tenant     /work/                                   301
+/portfolio-details-pediatric         /work/                                   301
+/portfolio-details-driveways         /work/                                   301
+
+# Old service detail pages -> matching service page
+/software-development-details        /services/custom-software-development/   301
+/web-design-development-details      /services/custom-software-development/   301
+/app-development-details             /services/mobile-app-development/        301
+/ui-ux-details                       /services/ui-ux-design/                  301
+# No matching service on the new site -> services hub
+/technical-support-details           /services/                               301
+/installation-service-details        /services/                               301
+/consultation-service-details        /services/                               301
+
+# Old in-app blog route (an error page on the old site) -> the blog subdomain
+/blog                                https://blog.binary-fusion.com/          301
