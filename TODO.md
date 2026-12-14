@@ -95,8 +95,10 @@ placeholder `<svg>` for the commented `<img>` and remove `hidden` from the wrapp
       drops the literal "/ [tool]" placeholder
 - [ ] Team Augmentation — [CONFIRM trial terms] · [CONFIRM overlap policy] ·
       [CONFIRM buyout policy] — copy rendered as written
-- [ ] Work index `/work/` — no copy in doc; uses Home "What we build" H2 + intro and
-      each case's H1 as card text. Confirm.
+- [ ] Work index `/work/` — no copy in doc. H1 "Five live platforms, four countries." + lead
+      written from SEO-meta-table facts; cards use each case's H1 + country in eyebrow. Confirm.
+- [ ] Home process strip — intro now "From discovery to launch and beyond…" and CTA "See all
+      five phases" (strip keeps the copy doc's 4 steps; How We Work has 5). Confirm wording.
 
 ## Company pages
 

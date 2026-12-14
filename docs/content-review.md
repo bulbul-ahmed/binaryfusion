@@ -329,6 +329,8 @@ Suggested copy is marked **SUGGESTED**. It is a draft, not final.
 ## 6. Quick wins (under 30 minutes, no owner input)
 
 > **Status 15 Dec 2026: all 13 applied.** Also fixed: the Home "What we build" flagship card was showing a `fra-dashboard.png` placeholder (missed above). It now uses the real `fra-dashboard.jpg`. Stylesheet bumped to `?v=9`.
+>
+> **Also done since:** M-07 (Work hub H1, lead and country labels — wording to confirm), L-08 (Article schema on all five case studies; `sameAs` still waits on profile URLs), L-05 (Home strip keeps 4 steps per the copy doc and the 4-column grid limit; intro and CTA now point to the five phases).
 
 1. Add a space before each `<br>` in the Home H1 (`index.html:173`) so the text reads correctly to crawlers and screen readers (M-06).
 2. Hide the 7 placeholder `<figure>`s and their captions until real files exist, so no filename labels show (C-02, interim).
