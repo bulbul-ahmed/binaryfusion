@@ -1,0 +1,16 @@
+# Netlify / Cloudflare Pages redirects. Legacy URLs from the current live site
+# (binary-fusion.com, crawled 15 Dec 2026) -> new pages. 301 keeps their ranking.
+# Host-level rules still needed: www -> apex and http -> https (see docs/seo-perf-review.md §9).
+
+/about-us                            /about/                                  301
+/contact-us                          /contact/                                301
+/quote                               /contact/                                301
+/portfolio                           /work/                                   301
+/portfolio-details-tranz             /work/t-ranz/                            301
+/portfolio-details-nstn              /work/pqm-nstn/                          301
+/portfolio-details-realbex           /work/realbex/                           301
+/portfolio-details-dosh-eats         /work/dosheats/                          301
+# No case study on the new site for these three yet -> case-study hub
+/portfolio-details-dosh-network      /work/                                   301
+/portfolio-details-caviar-dynasty    /work/                                   301
+/portfolio-details-ischolaris        /work/                                   301
