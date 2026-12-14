@@ -375,6 +375,7 @@ a:hover { text-decoration: underline; }
   border-radius: 0;
 }
 .drawer[hidden] { display: none; }
+[hidden] { display: none !important; } /* content placeholders held back until real assets exist */
 .drawer ul { display: grid; gap: 8px; }
 .drawer a {
   display: block;
@@ -1039,7 +1040,7 @@ a:hover { text-decoration: underline; }
 }
 .footer-brand strong { color: var(--ink); font-size: 16px; }
 .footer-brand p { font-size: 14px; margin: 8px 0 0; }
-.footer h4 {
+.footer-h {
   margin-bottom: 16px;
   font-size: 13px;
   font-weight: 500;
@@ -1935,7 +1936,7 @@ a:hover { text-decoration: underline; }
   height: 88px; width: 200px;
 }
 .logo-card img {
-  max-height: 48px; max-width: 160px; width: auto;
+  max-height: 48px; max-width: 160px; width: auto; height: auto;
   transition: transform 200ms ease;
 }
 .logo-card:hover img { transform: scale(1.05); }

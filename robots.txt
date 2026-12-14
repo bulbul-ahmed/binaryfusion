@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /styleguide.html
+Disallow: /hero-options.html
+Disallow: /index-original.html
 
 Sitemap: https://binary-fusion.com/sitemap.xml

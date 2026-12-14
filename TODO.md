@@ -97,3 +97,12 @@ below the fold):
       block currently shows public customer site captures (14 Dec 2026); swap or add
       when owner supplies admin captures
 - [ ] `/work/t-ranz/` case study page not built yet — CTA links to it
+
+## SEO (see `docs/seo-plan.md`)
+
+- [x] **Shrink Three.js** — Home now loads `hero-mark.bundle.js` (511 KB / 135 KB gz, was 1.2 MB / 260 KB gz). Rebuild with `tools/build-hero-mark.sh`.
+- [ ] **`sameAs`** — add confirmed Clutch / LinkedIn / GoodFirms / Google Business Profile URLs to Home Organization JSON-LD.
+- [ ] **Search Console + Bing Webmaster + analytics** — verify domain, submit sitemap, track form/booking conversions.
+- [ ] **Deploy exclusions** — don't ship `styleguide.html`, `hero-options.html`, `index-original.html`, `/3D/`, `/docs/`; 404 must return status 404.
+- [ ] **Insights on `/insights/`** — prefer subfolder over `blog.` subdomain for SEO.
+- [ ] **Team Augmentation title** — consider "Hire Senior Developers — Team Augmentation | Binary Fusion" (copy-doc change).

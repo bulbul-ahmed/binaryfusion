@@ -6,17 +6,23 @@
   <title>Case Study: T-Ranz Vehicle Rental Platform</title>
   <meta name="description" content="A custom rental operations system: 107-vehicle fleet, seasonal rate engine, reconciliation &amp; a 90-column report builder. Client since 2023.">
   <link rel="canonical" href="https://binary-fusion.com/work/t-ranz/">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://binary-fusion.com/work/t-ranz/">
   <meta property="og:title" content="Case Study: T-Ranz Vehicle Rental Platform">
   <meta property="og:description" content="A custom rental operations system: 107-vehicle fleet, seasonal rate engine, reconciliation &amp; a 90-column report builder. Client since 2023.">
-  <meta property="og:image" content="https://binary-fusion.com/assets/img/work/fra-dashboard.jpg">
+  <meta property="og:image" content="https://binary-fusion.com/assets/img/work/tranz-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Binary Fusion">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FAFAF7">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=9">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://binary-fusion.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://binary-fusion.com/work/"}, {"@type": "ListItem", "position": 3, "name": "T-Ranz Rentals", "item": "https://binary-fusion.com/work/t-ranz/"}]}
   </script>
@@ -116,11 +122,11 @@
         <div class="chero-copy">
           <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">T-Ranz Rentals</li></ol></nav>
           <span class="eyebrow">T-Ranz Rentals</span>
-          <img class="chero-logo" src="/assets/img/clients/t-ranz.webp" alt="T-Ranz Rentals" height="40">
+          <img width="176" class="chero-logo" src="/assets/img/clients/t-ranz.webp" alt="T-Ranz Rentals" height="40">
           <h1 class="page-h1">The operations platform behind a 107-vehicle rental fleet.</h1>
           <p class="lead">A self-drive vehicle rental system — customer booking, fleet management, and admin apps — built around how an Australian rental company actually runs, because nothing off the shelf could.</p>
         </div>
-        <dl class="snap"><div><dt>Industry</dt><dd>Transportation &amp; Vehicle Rental</dd></div><div><dt>Platforms</dt><dd>Customer web app, admin platform, admin iOS &amp; Android apps</dd></div><div><dt>Stack</dt><dd>Laravel, Flutter, MySQL, AWS</dd></div><div><dt>Engagement</dt><dd>August 2023 — ongoing</dd></div></dl>
+        <dl class="snap"><div><dt>Industry</dt><dd>Transportation &amp; Vehicle Rental</dd></div><div><dt>Platforms</dt><dd>Customer web app, admin platform, admin iOS &amp; Android apps</dd></div><div><dt>Stack</dt><dd>Laravel, Flutter, MySQL, AWS</dd></div><div><dt>Engagement</dt><dd>August 2023 — ongoing</dd></div><div><dt>Services</dt><dd><a href="/services/custom-software-development/">Custom software</a> · <a href="/services/mobile-app-development/">Mobile apps</a> · <a href="/services/ui-ux-design/">UI/UX design</a></dd></div></dl>
         <!-- TODO: [CONFIRM] stack list -->
         <div class="autopan-wrap">
           <figure class="frame">
@@ -152,7 +158,7 @@
             <div class="flist-item"><h3>A reservation pipeline, end to end.</h3><p>Quotes become reservations become charters, with overdue tracking, courtesy reservations, closed-booking history, and a live dashboard of today's pickups and dropoffs. Staff see new reservations, totals, and overdues the moment they log in — on desktop or on the admin apps we shipped for iOS and Android.</p></div>
             <div class="flist-item"><h3>Fleet management with real depth.</h3><p>Every vehicle carries its make, model, category, type, color, registration, service kilometres, and a status lifecycle — available, on sale, sold, damaged — with bulk actions across the fleet. Categories and subcategories model everything from 12-seater minibuses to delivery hatchbacks.</p></div>
           </div>
-            <figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="T-Ranz vehicles table">
+            <figure class="shot" hidden><!-- hidden until real screenshot exists --><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="T-Ranz vehicles table">
                 <rect x="0.5" y="0.5" width="799" height="449" fill="#EFEFEC" stroke="rgba(11,18,32,0.08)"/>
                 <text x="400" y="229" text-anchor="middle" font-size="20">tranz-vehicles.png</text>
               </svg><!-- TODO: replace with <img src="/assets/img/work/tranz-vehicles.png" width="1600" height="900" loading="lazy" alt="T-Ranz vehicles table"> --></div><figcaption>107 vehicles, each with service tracking and a status lifecycle staff update in one click.</figcaption></figure>
@@ -161,7 +167,7 @@
             <div class="flist-item"><h3>The financial plumbing.</h3><p>Payment scheduling, pre-authorization card expiry tracking, transaction reconciliation with a pending-reconciliation queue, deposits, extra charges, relocation charges, fuel and toll integration, and insurance handling — the details that decide whether a rental month balances.</p></div>
             <div class="flist-item"><h3>A report builder instead of report requests.</h3><p>The Advance Custom Report module lets staff compose their own reports: filter by location, vehicle, customer, status, and date range, then select from more than 90 columns across customers, reservations, pickups, returns, vehicles, scheduled payments, transactions, and formula fields. The reports the owner used to ask a developer for, staff now build themselves.</p></div>
           </div>
-            <figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="T-Ranz Advance Custom Report builder">
+            <figure class="shot" hidden><!-- hidden until real screenshot exists --><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="T-Ranz Advance Custom Report builder">
                 <rect x="0.5" y="0.5" width="799" height="449" fill="#EFEFEC" stroke="rgba(11,18,32,0.08)"/>
                 <text x="400" y="229" text-anchor="middle" font-size="20">tranz-report.png</text>
               </svg><!-- TODO: replace with <img src="/assets/img/work/tranz-report.png" width="1600" height="900" loading="lazy" alt="T-Ranz Advance Custom Report builder"> --></div><figcaption>Nine data domains, 90+ selectable columns, saved as named reports.</figcaption></figure>
@@ -231,7 +237,7 @@
           <p>We design, build, and run enterprise-grade web and mobile platforms for companies in Australia, the UK, the US, and the UAE.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <p class="footer-h">Services</p>
           <ul>
             <li><a href="/services/custom-software-development/">Custom Software Development</a></li>
             <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
@@ -242,17 +248,17 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Work</h4>
+          <p class="footer-h">Work</p>
           <ul>
             <li><a href="/work/fire-recruitment-australia/">Fire Recruitment Australia</a></li>
-            <li><a href="/work/t-ranz/">T-Ranz</a></li>
+            <li><a href="/work/t-ranz/">T-Ranz Rentals</a></li>
             <li><a href="/work/pqm-nstn/">PQM for NSTN</a></li>
             <li><a href="/work/realbex/">Realbex</a></li>
             <li><a href="/work/dosheats/">DoshEats</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
+          <p class="footer-h">Company</p>
           <ul>
             <li><a href="/how-we-work/">How We Work</a></li>
             <li><a href="/about/">About</a></li>
@@ -264,7 +270,7 @@
       <div class="footer-offices">
         <div><strong>Dhaka, Bangladesh (HQ)</strong><p>House 31, Road 1, Block B, Aftab Nagar, Dhaka 1212</p></div>
         <div><strong>Sydney, Australia</strong><p>7A Narooma Street, Gregory Hills, NSW 2557</p></div>
-        <div><strong>Atlanta, USA</strong><p>695 Mansell Rd, Ste. 230, Roswell, GA 30076</p></div>
+        <div><strong>Roswell, GA, USA</strong><p>695 Mansell Rd, Ste. 230, Roswell, GA 30076</p></div>
         <!-- TODO: [FILL: UK office, if listing] -->
       </div>
       <div class="footer-bottom">
