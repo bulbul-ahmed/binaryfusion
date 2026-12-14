@@ -1,0 +1,25 @@
+200 / <- 18 pages
+200 /about/ <- 18 pages
+200 /contact/ <- 18 pages
+200 /how-we-work/ <- 18 pages
+200 /services/ <- 18 pages
+200 /services/ai-development/ <- 18 pages
+200 /services/custom-software-development/ <- 18 pages
+200 /services/mobile-app-development/ <- 18 pages
+200 /services/team-augmentation/ <- 18 pages
+200 /services/ui-ux-design/ <- 18 pages
+200 /solutions/training-and-assessment-platforms/ <- 18 pages
+200 /work/ <- 18 pages
+200 /work/dosheats/ <- 18 pages
+200 /work/fire-recruitment-australia/ <- 18 pages
+200 /work/pqm-nstn/ <- 18 pages
+200 /work/realbex/ <- 18 pages
+200 /work/t-ranz/ <- 18 pages
+
+EXTERNAL:
+55 https://blog.binary-fusion.com
+20 mailto:sales@binary-fusion.com
+19 https://clutch.co/profile/binary-fusion
+18 #main
+2 #
+1 https://realbex.com

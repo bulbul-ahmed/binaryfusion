@@ -1,0 +1,1260 @@
+[
+ {
+  "prof": "mobile",
+  "page": "/",
+  "n": 3,
+  "perfs": [
+   72,
+   74,
+   90
+  ],
+  "performance": 74,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 4748.2037,
+  "cls": 0,
+  "tbt": 161,
+  "fcp": 3323.0535999999997,
+  "si": 3323.0535999999997,
+  "ttfb": 103.462,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 246.3798828125,
+  "req": 12,
+  "unusedcss": 0.0,
+  "lcpall": [
+   4967,
+   4748,
+   3423
+  ],
+  "tbtall": [
+   162,
+   161,
+   50
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/",
+  "n": 3,
+  "perfs": [
+   95,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1676.326,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1676.326,
+  "si": 1676.326,
+  "ttfb": 29.038,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 75.37890625,
+  "req": 7,
+  "unusedcss": 13.8369140625,
+  "lcpall": [
+   2826,
+   1676,
+   1625
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/custom-software-development/",
+  "n": 3,
+  "perfs": [
+   94,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1689.6716999999999,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1689.6716999999999,
+  "si": 1689.6716999999999,
+  "ttfb": 39.152,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 76.9375,
+  "req": 7,
+  "unusedcss": 13.2412109375,
+  "lcpall": [
+   2878,
+   1690,
+   1613
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/mobile-app-development/",
+  "n": 3,
+  "perfs": [
+   94,
+   94,
+   95
+  ],
+  "performance": 94,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2904.192,
+  "cls": 0.003096076648128162,
+  "tbt": 0,
+  "fcp": 1573.5892,
+  "si": 1573.5892,
+  "ttfb": 31.103,
+  "el": [
+   "div.container > div.phero-grid > div > p.lead",
+   "<p class=\"lead\">"
+  ],
+  "kb": 666.78125,
+  "req": 10,
+  "unusedcss": 13.427734375,
+  "lcpall": [
+   2967,
+   2904,
+   2898
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/ui-ux-design/",
+  "n": 3,
+  "perfs": [
+   95,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1629.63625,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1629.63625,
+  "si": 1629.63625,
+  "ttfb": 29.602999999999998,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 267.634765625,
+  "req": 8,
+  "unusedcss": 13.3896484375,
+  "lcpall": [
+   2812,
+   1630,
+   1596
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/ai-development/",
+  "n": 3,
+  "perfs": [
+   96,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1660.0504,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1660.0504,
+  "si": 1660.0504,
+  "ttfb": 23.373,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 76.2353515625,
+  "req": 7,
+  "unusedcss": 13.51171875,
+  "lcpall": [
+   2729,
+   1660,
+   1744
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/services/team-augmentation/",
+  "n": 3,
+  "perfs": [
+   96,
+   96,
+   96
+  ],
+  "performance": 96,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2724.10895,
+  "cls": 0.007046243406084784,
+  "tbt": 0,
+  "fcp": 1627.3514499999997,
+  "si": 1627.3514499999997,
+  "ttfb": 18.056,
+  "el": [
+   "div.container > div.phero-grid > div > p.lead",
+   "<p class=\"lead\">"
+  ],
+  "kb": 76.3447265625,
+  "req": 7,
+  "unusedcss": 13.23828125,
+  "lcpall": [
+   2717,
+   2724,
+   2734
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/solutions/training-and-assessment-platforms/",
+  "n": 3,
+  "perfs": [
+   95,
+   95,
+   96
+  ],
+  "performance": 95,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2755.6151500000005,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1652.3277500000002,
+  "si": 1652.3277500000002,
+  "ttfb": 19.106,
+  "el": [
+   "div.container > div.phero-grid > div > p.lead",
+   "<p class=\"lead\">"
+  ],
+  "kb": 76.486328125,
+  "req": 7,
+  "unusedcss": 13.3447265625,
+  "lcpall": [
+   2751,
+   2756,
+   2719
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/",
+  "n": 3,
+  "perfs": [
+   95,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 94,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1559.7890499999999,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1559.7890499999999,
+  "si": 1559.7890499999999,
+  "ttfb": 16.647000000000002,
+  "el": [
+   "div.ccards > a.ccard > div.ccard-media > img",
+   "<img width=\"1600\" height=\"1084\" src=\"/assets/img/work/fra-dashboard.jpg\" alt=\"Fire Recruit"
+  ],
+  "kb": 703.0185546875,
+  "req": 12,
+  "unusedcss": 13.6298828125,
+  "lcpall": [
+   2881,
+   1560,
+   1582
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/fire-recruitment-australia/",
+  "n": 3,
+  "perfs": [
+   92,
+   97,
+   97
+  ],
+  "performance": 97,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "lcp": 2459.7575249999995,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1629.8585499999995,
+  "si": 1629.8585499999995,
+  "ttfb": 19.032,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 274.736328125,
+  "req": 9,
+  "unusedcss": 13.279296875,
+  "lcpall": [
+   3213,
+   2460,
+   2468
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/t-ranz/",
+  "n": 3,
+  "perfs": [
+   91,
+   91,
+   92
+  ],
+  "performance": 91,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "lcp": 3362.3037,
+  "cls": 0.005676666544303295,
+  "tbt": 0,
+  "fcp": 1724.6953999999998,
+  "si": 1724.6953999999998,
+  "ttfb": 19.281,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 446.6181640625,
+  "req": 9,
+  "unusedcss": 13.265625,
+  "lcpall": [
+   3380,
+   3362,
+   3282
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/pqm-nstn/",
+  "n": 3,
+  "perfs": [
+   95,
+   96,
+   99
+  ],
+  "performance": 96,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2719.9043999999994,
+  "cls": 0.007677098007770012,
+  "tbt": 0,
+  "fcp": 1623.5083,
+  "si": 1623.5083,
+  "ttfb": 15.795,
+  "el": [
+   "section.chero > div.container > div.chero-copy > span.eyebrow",
+   "<span class=\"eyebrow\">"
+  ],
+  "kb": 100.251953125,
+  "req": 8,
+  "unusedcss": 13.6083984375,
+  "lcpall": [
+   2770,
+   2720,
+   1629
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/realbex/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1627.9228999999998,
+  "cls": 0.01093723551791892,
+  "tbt": 0,
+  "fcp": 1627.9228999999998,
+  "si": 1627.9228999999998,
+  "ttfb": 15.038,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 88.916015625,
+  "req": 8,
+  "unusedcss": 13.6396484375,
+  "lcpall": [
+   1631,
+   1628,
+   1639
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/work/dosheats/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1666.30335,
+  "cls": 0.004007058737155268,
+  "tbt": 0,
+  "fcp": 1648.5342999999998,
+  "si": 1648.5342999999998,
+  "ttfb": 22.415,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 117.3837890625,
+  "req": 8,
+  "unusedcss": 13.6396484375,
+  "lcpall": [
+   1717,
+   1666,
+   1627
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/how-we-work/",
+  "n": 3,
+  "perfs": [
+   96,
+   96,
+   99
+  ],
+  "performance": 96,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2716.1285000000003,
+  "cls": 0.007737192708417918,
+  "tbt": 0,
+  "fcp": 1617.3149000000003,
+  "si": 1617.3149000000003,
+  "ttfb": 16.49,
+  "el": [
+   "div.container > div.phero-grid > div > p.lead",
+   "<p class=\"lead\">"
+  ],
+  "kb": 76.134765625,
+  "req": 7,
+  "unusedcss": 13.5185546875,
+  "lcpall": [
+   2731,
+   2716,
+   1661
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/about/",
+  "n": 3,
+  "perfs": [
+   95,
+   95,
+   95
+  ],
+  "performance": 95,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2744.8485499999997,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1642.03965,
+  "si": 1642.03965,
+  "ttfb": 16.749,
+  "el": [
+   "div.container > div.phero-grid > div > p.lead",
+   "<p class=\"lead\">"
+  ],
+  "kb": 75.8623046875,
+  "req": 7,
+  "unusedcss": 13.5595703125,
+  "lcpall": [
+   2751,
+   2745,
+   2794
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "mobile",
+  "page": "/contact/",
+  "n": 3,
+  "perfs": [
+   95,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1628.6825000000001,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1628.6825000000001,
+  "si": 1628.6825000000001,
+  "ttfb": 14.155000000000001,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 75.35546875,
+  "req": 8,
+  "unusedcss": 14.0869140625,
+  "lcpall": [
+   2806,
+   1629,
+   1627
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/",
+  "n": 3,
+  "perfs": [
+   98,
+   98,
+   99
+  ],
+  "performance": 98,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 981.9194500000001,
+  "cls": 0.0001388262849137554,
+  "tbt": 11,
+  "fcp": 633.86015,
+  "si": 949.6337556532799,
+  "ttfb": 113.029,
+  "el": [
+   "header.site-head > div.capsule > a.brand > img",
+   "<img src=\"/assets/img/brand/logo-cropped.svg\" alt=\"Binary Fusion\" width=\"157\" height=\"40\">"
+  ],
+  "kb": 723.1220703125,
+  "req": 18,
+  "unusedcss": 0.0,
+  "lcpall": [
+   1015,
+   982,
+   932
+  ],
+  "tbtall": [
+   0,
+   11,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/",
+  "n": 3,
+  "perfs": [
+   98,
+   99,
+   100
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 710.2547999999999,
+  "cls": 0.01164597145608966,
+  "tbt": 0,
+  "fcp": 710.2547999999999,
+  "si": 710.2547999999999,
+  "ttfb": 35.708000000000006,
+  "el": [
+   "div.hub > div.hub-row > div > p",
+   "<p>"
+  ],
+  "kb": 75.37890625,
+  "req": 7,
+  "unusedcss": 13.7412109375,
+  "lcpall": [
+   1029,
+   710,
+   628
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/custom-software-development/",
+  "n": 3,
+  "perfs": [
+   99,
+   100,
+   100
+  ],
+  "performance": 100,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 593.68485,
+  "cls": 0.01003210226775239,
+  "tbt": 0,
+  "fcp": 593.68485,
+  "si": 593.68485,
+  "ttfb": 40.964000000000006,
+  "el": [
+   "div.container > div.split > div.prose > p",
+   "<p>"
+  ],
+  "kb": 638.900390625,
+  "req": 10,
+  "unusedcss": 13.158203125,
+  "lcpall": [
+   887,
+   594,
+   584
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/mobile-app-development/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   100
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 915.2173499999999,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 584.98925,
+  "si": 584.98925,
+  "ttfb": 18.148999999999997,
+  "el": [
+   "div.container > div.split > div.prose > p",
+   "<p>"
+  ],
+  "kb": 666.78125,
+  "req": 10,
+  "unusedcss": 13.3359375,
+  "lcpall": [
+   908,
+   915,
+   590
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/ui-ux-design/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 928.2339,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 599.1931999999999,
+  "si": 599.1931999999999,
+  "ttfb": 30.848000000000003,
+  "el": [
+   "div.container > div.split > div.prose > p",
+   "<p>"
+  ],
+  "kb": 624.955078125,
+  "req": 9,
+  "unusedcss": 13.2822265625,
+  "lcpall": [
+   924,
+   928,
+   926
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/ai-development/",
+  "n": 3,
+  "perfs": [
+   98,
+   99,
+   100
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 960.1702,
+  "cls": 0.006933172992732686,
+  "tbt": 0,
+  "fcp": 628.383,
+  "si": 628.383,
+  "ttfb": 19.22,
+  "el": [
+   "section.section > div.container > div.section-intro > h2",
+   "<h2>"
+  ],
+  "kb": 76.2353515625,
+  "req": 7,
+  "unusedcss": 13.4052734375,
+  "lcpall": [
+   1018,
+   960,
+   641
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/services/team-augmentation/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 919.4394500000001,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 587.50585,
+  "si": 587.50585,
+  "ttfb": 17.841,
+  "el": [
+   "div.container > div.phero-grid > div > h1.page-h1",
+   "<h1 class=\"page-h1\">"
+  ],
+  "kb": 625.09375,
+  "req": 9,
+  "unusedcss": 13.166015625,
+  "lcpall": [
+   915,
+   919,
+   920
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/solutions/training-and-assessment-platforms/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   100
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 928.6315500000001,
+  "cls": 0.008292149549076262,
+  "tbt": 0,
+  "fcp": 597.34515,
+  "si": 597.34515,
+  "ttfb": 18.549,
+  "el": [
+   "div.container > div.split > div.prose > p",
+   "<p>"
+  ],
+  "kb": 292.1376953125,
+  "req": 9,
+  "unusedcss": 13.23828125,
+  "lcpall": [
+   936,
+   929,
+   585
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/",
+  "n": 3,
+  "perfs": [
+   100,
+   100,
+   100
+  ],
+  "performance": 100,
+  "accessibility": 94,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 685.17055,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 581.42135,
+  "si": 581.42135,
+  "ttfb": 18.284,
+  "el": [
+   "div.ccards > a.ccard > div.ccard-media > img",
+   "<img width=\"1600\" height=\"1084\" src=\"/assets/img/work/fra-dashboard.jpg\" alt=\"Fire Recruit"
+  ],
+  "kb": 703.0185546875,
+  "req": 12,
+  "unusedcss": 13.55078125,
+  "lcpall": [
+   687,
+   685,
+   685
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/fire-recruitment-australia/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "lcp": 784.020775,
+  "cls": 0.004549825577153197,
+  "tbt": 0,
+  "fcp": 610.45445,
+  "si": 610.45445,
+  "ttfb": 19.017,
+  "el": [
+   "div.container > dl.snap > div > dd",
+   "<dd>"
+  ],
+  "kb": 569.19921875,
+  "req": 12,
+  "unusedcss": 13.189453125,
+  "lcpall": [
+   789,
+   784,
+   793
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/t-ranz/",
+  "n": 3,
+  "perfs": [
+   99,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "lcp": 882.9988750000001,
+  "cls": 0.004549825577153197,
+  "tbt": 0,
+  "fcp": 664.72885,
+  "si": 664.72885,
+  "ttfb": 26,
+  "el": [
+   "div.container > dl.snap > div > dd",
+   "<dd>"
+  ],
+  "kb": 446.6181640625,
+  "req": 9,
+  "unusedcss": 13.19140625,
+  "lcpall": [
+   894,
+   883,
+   832
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/pqm-nstn/",
+  "n": 3,
+  "perfs": [
+   100,
+   100,
+   100
+  ],
+  "performance": 100,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 656.98225,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 656.98225,
+  "si": 656.98225,
+  "ttfb": 17.819,
+  "el": [
+   "div.container > dl.snap > div > dd",
+   "<dd>"
+  ],
+  "kb": 100.251953125,
+  "req": 8,
+  "unusedcss": 13.513671875,
+  "lcpall": [
+   672,
+   657,
+   627
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/realbex/",
+  "n": 3,
+  "perfs": [
+   100,
+   100,
+   100
+  ],
+  "performance": 100,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 683.5760499999999,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 683.5760499999999,
+  "si": 683.5760499999999,
+  "ttfb": 23.09,
+  "el": [
+   "div.container > div.split > div.prose > p",
+   "<p>"
+  ],
+  "kb": 88.916015625,
+  "req": 8,
+  "unusedcss": 13.5458984375,
+  "lcpall": [
+   674,
+   684,
+   638
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/work/dosheats/",
+  "n": 3,
+  "perfs": [
+   100,
+   100,
+   100
+  ],
+  "performance": 100,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 632.5178500000001,
+  "cls": 0.0001770103318448472,
+  "tbt": 0,
+  "fcp": 632.5178500000001,
+  "si": 632.5178500000001,
+  "ttfb": 16.429000000000002,
+  "el": [
+   "div.container > dl.snap > div > dd",
+   "<dd>"
+  ],
+  "kb": 117.3837890625,
+  "req": 8,
+  "unusedcss": 13.5458984375,
+  "lcpall": [
+   672,
+   633,
+   633
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/how-we-work/",
+  "n": 3,
+  "perfs": [
+   98,
+   99,
+   100
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 989.5728000000001,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 660.1569000000001,
+  "si": 660.1569000000001,
+  "ttfb": 25.291,
+  "el": [
+   "section.section > div.container > div.section-intro > h2",
+   "<h2>"
+  ],
+  "kb": 76.134765625,
+  "req": 7,
+  "unusedcss": 13.4228515625,
+  "lcpall": [
+   1001,
+   990,
+   633
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/about/",
+  "n": 3,
+  "perfs": [
+   98,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 952.8463000000002,
+  "cls": 0.03583951383416513,
+  "tbt": 0,
+  "fcp": 624.6073000000001,
+  "si": 624.6073000000001,
+  "ttfb": 15.728,
+  "el": [
+   "div.container > div.phero-grid > div > h1.page-h1",
+   "<h1 class=\"page-h1\">"
+  ],
+  "kb": 75.8623046875,
+  "req": 7,
+  "unusedcss": 13.4755859375,
+  "lcpall": [
+   1024,
+   953,
+   964
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "prof": "desktop",
+  "page": "/contact/",
+  "n": 3,
+  "perfs": [
+   98,
+   99,
+   99
+  ],
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 977.7025500000001,
+  "cls": 0.0001388262849137554,
+  "tbt": 0,
+  "fcp": 629.3536,
+  "si": 629.3536,
+  "ttfb": 13.878,
+  "el": [
+   "div.container > div.phero-grid > div > h1.page-h1",
+   "<h1 class=\"page-h1\">"
+  ],
+  "kb": 75.35546875,
+  "req": 8,
+  "unusedcss": 14.00390625,
+  "lcpall": [
+   1041,
+   978,
+   916
+  ],
+  "tbtall": [
+   0,
+   0,
+   0
+  ]
+ }
+]
