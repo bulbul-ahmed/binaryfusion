@@ -1,6 +1,14 @@
 # Binary Fusion — Enhancement Proposals (motion, trust, polish)
 
-Status: **PROPOSAL — nothing implemented.** Owner approves items by ID; implementation follows.
+Status: **Phase 1 implemented 15 Dec 2026** (A0, A1, A2, A3, A5 minus `feat-rotate`, A7, A8, A9,
+A11 pause/time-delta, C1, C6 nav `aria-current` + underline offsets, C8). Not done in Phase 1:
+C2 curly quotes/en-dashes (copy-doc text is verbatim — needs owner OK to retypeset), A8 "headers-only"
+reveal scoping (would need HTML restructuring on all 17 pages — kept whole-container reveals, now
+12px/320ms and instant for anything on-screen at load). Extra fixes found while verifying: Services
+dropdown rendered as a horizontal row (`.nav-links ul` flex leaked into `.sub`), drawer CTA inherited
+24px ink link styles, menu ✕ icon was skewed, error states used off-palette red `#B4232A`,
+`.spx-wrap` radius 28px > 16px cap. Sweep durations (A6) untouched pending owner decision.
+Phase 2/3 items remain proposals.
 Date: 15 Dec 2026 · Branch reviewed: `seo-foundation` (working tree incl. uncommitted CSS/HTML)
 Inputs read: `CLAUDE.md`, `docs/binary-fusion-website-strategy.md`, `docs/binary-fusion-website-copy.md`,
 `TODO.md`, `assets/css/styles.css` (2,180 lines), `assets/js/main.js` (8.4 KB), `assets/js/hero-mark.js`.

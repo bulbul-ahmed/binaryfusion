@@ -337,7 +337,9 @@ const ENV_GRAD = [
   const W = () => wrap.clientWidth || 460, H = () => wrap.clientHeight || 460;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // touch devices: cap DPR at 1.5 (GPU/battery); desktop up to 2
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1.5 : 2));
   renderer.setSize(W(), H(), false);
   // LinearToneMapping + exposure 1.0: preserves hue saturation, prevents white clips
   renderer.toneMapping = THREE.LinearToneMapping;
@@ -438,15 +440,25 @@ const ENV_GRAD = [
 
   if (reduceMotion) return;
 
-  let t = 0;
-  function tick() {
-    t += 0.016;
+  // Time-based (same speed at 60/120 Hz); loop stops while off-screen or tab hidden.
+  let t = 0, last = 0, raf = 0, onScreen = true;
+  function tick(now) {
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+    last = now;
+    t += dt;
     const tiltX = px * 0.38, tiltY = py * 0.22;
     pivot.rotation.y = Math.sin(t * 0.45) * 0.42 + tiltX;
     pivot.rotation.x = Math.sin(t * 0.38) * 0.10 + tiltY;
     pivot.position.y = Math.sin(t * 0.80) * 0.16;
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  function run() {
+    const want = onScreen && !document.hidden;
+    if (want && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    if (!want && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; run(); }).observe(wrap);
+  document.addEventListener("visibilitychange", run);
+  run();
 })().catch(err => { window.__bfError = err.message; });

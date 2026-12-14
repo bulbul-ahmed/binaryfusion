@@ -57,15 +57,38 @@
   var menuBtn = document.querySelector(".menu-btn");
   var drawer = document.getElementById("drawer");
   if (menuBtn && drawer) {
+    var main = document.getElementById("main");
+    var closeTimer;
     var setDrawer = function (open) {
-      drawer.hidden = !open;
+      clearTimeout(closeTimer);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       document.body.style.overflow = open ? "hidden" : "";
+      if (main) main.inert = open;
       if (open) {
+        drawer.hidden = false;
+        void drawer.offsetWidth; /* commit display before the fade starts */
+        drawer.classList.add("is-open");
         var first = drawer.querySelector("a, button");
         if (first) first.focus();
+      } else {
+        drawer.classList.remove("is-open");
+        closeTimer = setTimeout(function () { drawer.hidden = true; }, reduceMotion ? 0 : 160);
       }
     };
+    /* Focus trap: Tab cycles drawer links + the menu button */
+    drawer.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = drawer.querySelectorAll("a, button");
+      var last = f[f.length - 1];
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); menuBtn.focus(); }
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); menuBtn.focus(); }
+    });
+    menuBtn.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || drawer.hidden) return;
+      var f = drawer.querySelectorAll("a, button");
+      e.preventDefault();
+      (e.shiftKey ? f[f.length - 1] : f[0]).focus();
+    });
     menuBtn.addEventListener("click", function () {
       setDrawer(drawer.hidden);
     });
@@ -96,8 +119,31 @@
     });
   });
 
-  /* Scroll reveals — once, max 3 staggered children via .reveal-group */
+  /* Current page in nav (aria-current + underline) */
+  var here = location.pathname.replace(/index\.html$/, "");
+  document.querySelectorAll(".nav-links a[href^='/'], .drawer a[href^='/']").forEach(function (a) {
+    var h = a.getAttribute("href");
+    if (h !== "/" && (here === h || (h.length > 1 && here.indexOf(h) === 0 && !a.closest(".sub, .drawer-sub")))) {
+      a.setAttribute("aria-current", "page");
+    }
+  });
+
+  /* Atmosphere orbs pause when their section is off-screen */
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    document.querySelectorAll(".atmosphere").forEach(function (a) {
+      var host = a.parentElement;
+      new IntersectionObserver(function (en) {
+        host.classList.toggle("is-offscreen", !en[0].isIntersecting);
+      }).observe(host);
+    });
+  }
+
+  /* Scroll reveals — once, max 3 staggered children via .reveal-group.
+     Anything already on screen at load shows immediately (no flash). */
   var revealEls = document.querySelectorAll(".reveal");
+  revealEls.forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add("is-in");
+  });
   if (revealEls.length && "IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(
       function (entries) {
@@ -108,9 +154,9 @@
           }
         });
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 }
     );
-    revealEls.forEach(function (el) { io.observe(el); });
+    revealEls.forEach(function (el) { if (!el.classList.contains("is-in")) io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
   }
@@ -197,22 +243,38 @@
   /* Contact form — client-side validation (endpoint wired later) */
   var form = document.querySelector("form[data-validate]");
   if (form) {
+    var tried = false;
+    var check = function (el) {
+      var field = el.closest(".form-field");
+      var bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      if (field) field.classList.toggle("is-invalid", bad);
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      return !bad;
+    };
+    /* After the first submit attempt, re-check each field as the visitor leaves it */
+    form.addEventListener("focusout", function (e) {
+      if (tried && e.target.hasAttribute("required")) check(e.target);
+    });
     form.addEventListener("submit", function (e) {
-      var ok = true, firstBad = null;
+      tried = true;
+      var firstBad = null;
       form.querySelectorAll("[required]").forEach(function (el) {
-        var field = el.closest(".form-field");
-        var bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-        if (field) field.classList.toggle("is-invalid", bad);
-        el.setAttribute("aria-invalid", bad ? "true" : "false");
-        if (bad && !firstBad) firstBad = el;
-        if (bad) ok = false;
+        if (!check(el) && !firstBad) firstBad = el;
       });
-      if (!ok) { e.preventDefault(); firstBad.focus(); return; }
+      if (firstBad) { e.preventDefault(); firstBad.focus(); return; }
       if (form.getAttribute("action") === "#") {
         e.preventDefault();
-        var status = form.querySelector(".form-status");
-        if (status) { status.hidden = false; status.focus(); }
-        form.reset();
+        var btn = form.querySelector("[type=submit]");
+        var label = btn ? btn.textContent : "";
+        if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.classList.add("is-busy"); btn.textContent = "Sending\u2026"; }
+        /* placeholder until the endpoint is wired — min 400ms so the state never flickers */
+        setTimeout(function () {
+          if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.classList.remove("is-busy"); btn.textContent = label; }
+          var status = form.querySelector(".form-status");
+          if (status) { status.hidden = false; status.focus(); }
+          form.reset();
+          tried = false;
+        }, 600);
       }
     });
   }
