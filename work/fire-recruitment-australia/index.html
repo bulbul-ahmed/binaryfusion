@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study: Fire Recruitment Australia LMS</title>
+  <meta name="description" content="How we built FRA's e-learning centre: timed exams, cognitive-training games, coaching &amp; progress tracking across web, iOS and Android.">
+  <link rel="canonical" href="https://binary-fusion.com/work/fire-recruitment-australia/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://binary-fusion.com/work/fire-recruitment-australia/">
+  <meta property="og:title" content="Case Study: Fire Recruitment Australia LMS">
+  <meta property="og:description" content="How we built FRA's e-learning centre: timed exams, cognitive-training games, coaching &amp; progress tracking across web, iOS and Android.">
+  <meta property="og:image" content="https://binary-fusion.com/assets/img/work/fra-dashboard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://binary-fusion.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://binary-fusion.com/work/"}, {"@type": "ListItem", "position": 3, "name": "Fire Recruitment Australia", "item": "https://binary-fusion.com/work/fire-recruitment-australia/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="capsule glass">
+      <a class="brand" href="/"><img src="/assets/img/brand/logo-cropped.svg" alt="Binary Fusion" width="157" height="40"></a>
+      <nav class="nav-links" aria-label="Primary">
+        <ul>
+          <li class="has-sub">
+            <button class="nav-toggle" type="button" aria-expanded="false">
+              Services
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <ul class="sub glass">
+              <li><a href="/services/custom-software-development/">Custom Software Development</a></li>
+              <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
+              <li><a href="/services/ui-ux-design/">UI/UX Design</a></li>
+              <li><a href="/services/ai-development/">AI Development &amp; Integration</a></li>
+              <li><a href="/services/team-augmentation/">Team Augmentation</a></li>
+              <li><hr></li>
+              <li><a href="/solutions/training-and-assessment-platforms/">Training &amp; Assessment Platforms</a></li>
+            </ul>
+          </li>
+          <li><a href="/work/" aria-current="page">Work</a></li>
+          <li><a href="/how-we-work/">How We Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="https://blog.binary-fusion.com">Insights</a></li>
+          <!-- TODO: confirm Insights destination — blog.binary-fusion.com or /insights -->
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm btn--sweep" href="/contact/">Book a call</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><span></span></button>
+    </div>
+  </header>
+
+  <nav id="drawer" class="drawer glass" hidden aria-label="Mobile menu">
+    <ul>
+      <li>
+        <a href="/services/">Services</a>
+        <ul class="drawer-sub">
+          <li><a href="/services/custom-software-development/">Custom Software Development</a></li>
+          <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
+          <li><a href="/services/ui-ux-design/">UI/UX Design</a></li>
+          <li><a href="/services/ai-development/">AI Development &amp; Integration</a></li>
+          <li><a href="/services/team-augmentation/">Team Augmentation</a></li>
+          <li><a href="/solutions/training-and-assessment-platforms/">Training &amp; Assessment Platforms</a></li>
+        </ul>
+      </li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/how-we-work/">How We Work</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="https://blog.binary-fusion.com">Insights</a></li>
+    </ul>
+    <a class="btn btn--primary" href="/contact/">Book a call</a>
+  </nav>
+
+  <main id="main">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="i-layers" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></g>
+        <g id="i-grad" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v4c0 1.1 2.2 2 5 2s5-.9 5-2v-4"/><path d="M21 9v5"/></g>
+        <g id="i-calendar" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></g>
+        <g id="i-grid" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+        <g id="i-mobile" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></g>
+        <g id="i-upload" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></g>
+        <g id="i-server" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></g>
+        <g id="i-dashboard" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></g>
+        <g id="i-pen" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></g>
+        <g id="i-proto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></g>
+        <g id="i-spark" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></g>
+        <g id="i-doc" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g>
+        <g id="i-flow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M6 10v4a3 3 0 003 3h6"/></g>
+        <g id="i-chip" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></g>
+        <g id="i-user" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></g>
+        <g id="i-pod" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14.5 20c.2-2.4 1.9-4 4-4 1.6 0 3 .9 3.5 2.3"/></g>
+        <g id="i-clock" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+        <g id="i-globe" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/></g>
+
+        <g id="i-check" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></g>
+        <g id="i-shield" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></g>
+        <g id="i-key" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/></g>
+        <g id="i-chart" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g>
+        <g id="i-cart" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 002 1.6h8.2a2 2 0 002-1.6L21 7H6"/></g>
+        <g id="i-search" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></g>
+        <g id="i-refresh" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-2.5 2-4.5 4.5-4.5S12 9.5 12 12s2 4.5 4.5 4.5S21 14.5 21 12s-2-4.5-4.5-4.5S12 9.5 12 12s-2 4.5-4.5 4.5S3 14.5 3 12z"/></g>
+        <g id="i-target" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g>
+        <g id="i-award" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></g>
+        <g id="i-code" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3"/><path d="M16 9l3 3-3 3"/><path d="M13 7l-2 10"/></g>
+      </defs>
+    </svg>
+    <section class="chero section--ink">
+      <div class="container">
+        <div class="chero-copy">
+          <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">Fire Recruitment Australia</li></ol></nav>
+          <span class="eyebrow">Fire Recruitment Australia</span>
+          <img class="chero-logo" src="/assets/img/clients/FireRecruitmentAustralia.webp" alt="Fire Recruitment Australia" height="40">
+          <h1 class="page-h1">The e-learning centre behind one of Australia's toughest recruitment processes.</h1>
+          <p class="lead">A complete training and assessment platform — web, iOS, and Android — that takes firefighter candidates from first login to final interview.</p>
+        </div>
+        <dl class="snap"><div><dt>Industry</dt><dd>Recruitment &amp; Training</dd></div><div><dt>Platforms</dt><dd>Web app, iOS app, Android app</dd></div><div><dt>Stack</dt><dd>Laravel, Flutter, AWS, Firebase</dd></div><div><dt>Engagement</dt><dd>Multi-year, ongoing</dd></div></dl>
+        <!-- TODO: [CONFIRM stack list] · [FILL dates] for engagement -->
+        <div class="autopan-wrap">
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="autopan"><img class="autopan-media" src="/assets/img/work/fra-dashboard.jpg" alt="Fire Recruitment Australia student dashboard — journey progress ring and module cards" width="1600" height="1084"></div>
+          </figure>
+        </div>
+        <figcaption class="shot" style="margin:16px 0 0;font-size:15px;color:var(--paper-75)">Each module tracks its own completion; the journey ring rolls everything up.</figcaption>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container reveal">
+        <div class="split">
+          <div class="split-head"><h2>The situation</h2></div>
+          <div class="prose">
+            <p>Firefighter recruitment in Australia is unforgiving: each intake draws thousands of applicants for a handful of places, and candidates face aptitude testing, psychometric profiling, physical assessments, group exercises, and panel interviews — often across months. Fire Recruitment Australia coaches candidates through that gauntlet. To do it at scale, they needed more than a course library: they needed a platform that could <em>train, test, and track</em> every candidate, on whatever device the candidate had, with the rigor of the real selection process built in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container reveal">
+        <div class="split">
+          <div class="split-head"><h2>What we built</h2></div>
+          <div class="prose">
+          <div class="flist">
+            <div class="flist-item"><h3>A guided journey, not a content dump.</h3><p>Every candidate works through a structured program — Start Here, Aptitude Engine, Personality Profiler, Physical Aptitude, Application Builder, Group Assessment, Interview Formula — with per-module progress bars, self-set deadlines, and an overall journey score on the dashboard. The destination is explicit: a “Dream Job Secured” milestone candidates mark when they get the offer.</p></div>
+            <div class="flist-item"><h3>An examination engine built for high stakes.</h3><p>Timed mock exams mirror the real aptitude tests, with question-level statistics — correct, incorrect, unanswered, and score — so candidates train on their weaknesses instead of re-reading their strengths. Module completion gates a final exam, with the full checklist (training series, practice exams, group sessions, 1-1 calls) tracked on one screen.</p></div>
+            <div class="flist-item"><h3>A cognitive-training arcade.</h3><p>The platform's “Amplify for Cognify” suite turns decision-speed and accuracy training into games — with daily streaks, total play time, per-game accuracy analytics, and anonymous leaderboards so candidates compete without exposure. Gamification here isn't decoration; quick, correct decisions are literally what the fire service tests for.</p></div>
+          </div>
+            <figure class="shot">
+              <div class="shot-duo"><figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="Aptitude Engine checklist">
+                <rect x="0.5" y="0.5" width="799" height="449" fill="#EFEFEC" stroke="rgba(11,18,32,0.08)"/>
+                <text x="400" y="229" text-anchor="middle" font-size="20">fra-aptitude.png</text>
+              </svg><!-- TODO: replace with <img src="/assets/img/work/fra-aptitude.png" width="1600" height="900" loading="lazy" alt="Aptitude Engine checklist"> --></figure><figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><svg class="ph" viewBox="0 0 800 450" role="img" aria-label="Amplify for Cognify leaderboard">
+                <rect x="0.5" y="0.5" width="799" height="449" fill="#EFEFEC" stroke="rgba(11,18,32,0.08)"/>
+                <text x="400" y="229" text-anchor="middle" font-size="20">fra-cognify.png</text>
+              </svg><!-- TODO: replace with <img src="/assets/img/work/fra-cognify.png" width="1600" height="900" loading="lazy" alt="Amplify for Cognify leaderboard"> --></figure></div>
+              <figcaption>Streaks, play time, and per-game accuracy keep practice daily instead of last-minute.</figcaption>
+            </figure>
+          <div class="flist">
+            <div class="flist-item"><h3>Everything else a candidate needs in one place.</h3><p>A video lesson library with structured playlists. Personality profiling with exam statistics. A resume and application builder shaped to what fire services actually screen for. Booking flows for group sessions and 1-1 coaching calls. Free and premium resource tiers. All of it synchronized across the web portal and the iOS and Android apps, so a candidate can drill aptitude questions on a lunch break and review the session at home.</p></div>
+          </div>
+            <div class="shot"><div class="phones"><div class="feat-phone"><div class="feat-phone-screen"><img src="/assets/img/work/fra-ios-1.jpg" alt="Fire Recruitment Australia iOS app — sign-in screen" loading="lazy"></div></div><div class="feat-phone"><div class="feat-phone-screen"><img src="/assets/img/work/fra-ios-2.jpg" alt="Fire Recruitment Australia iOS app — core courses with progress" loading="lazy"></div></div><div class="feat-phone"><div class="feat-phone-screen"><img src="/assets/img/work/fra-ios-3.jpg" alt="Fire Recruitment Australia iOS app — Start Here module materials" loading="lazy"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container reveal">
+        <div class="split">
+          <div class="split-head"><h2>Engineering notes</h2></div>
+          <div class="prose">
+            <p>Three problems shaped the architecture. <em>Progress integrity:</em> completion state feeds module gating, deadlines, and the journey score, so progress events are the system's source of truth rather than a cosmetic percentage. <em>Tiered access:</em> free, premium, and program-specific content share one catalog with role- and entitlement-based access control, so the business can repackage offerings without re-uploading content. <em>Three clients, one truth:</em> web, iOS, and Android consume the same API, which keeps exam timing, scoring, and progress identical no matter where a candidate trains.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container reveal">
+        <div class="split">
+          <div class="split-head"><h2>The outcome</h2></div>
+          <div class="prose">
+            <p>The platform is Fire Recruitment Australia's product — it runs the business, not a corner of it. Candidates train, test, book coaching, and build applications in one system, and the team ships new modules with us as the program evolves.</p>
+            <!-- TODO: [FILL: candidates trained, completion or success metrics, app ratings — numbers to request from FRA.] -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-wrap">
+      <div class="container">
+        <a class="next-proj" href="/work/t-ranz/">
+          <span><span class="eyebrow">Next project</span><strong>T-Ranz Rentals</strong></span>
+          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--ink cta">
+      <div class="atmosphere atmosphere--cta" aria-hidden="true"><i class="orb orb--a"></i><i class="orb orb--c"></i></div>
+      <div class="container">
+        <h2>Building a training or assessment platform?</h2>
+        <p>This is our home ground.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--sweep" href="/contact/">Book an intro call<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+          
+        </div>
+        <p class="cta-links"><a href="/solutions/training-and-assessment-platforms/">Training &amp; Assessment Platforms</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Binary Fusion</strong> — Custom software development. Founded 2020.
+          <p>We design, build, and run enterprise-grade web and mobile platforms for companies in Australia, the UK, the US, and the UAE.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services/custom-software-development/">Custom Software Development</a></li>
+            <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
+            <li><a href="/services/ui-ux-design/">UI/UX Design</a></li>
+            <li><a href="/services/ai-development/">AI Development &amp; Integration</a></li>
+            <li><a href="/services/team-augmentation/">Team Augmentation</a></li>
+            <li><a href="/solutions/training-and-assessment-platforms/">Training &amp; Assessment Platforms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Work</h4>
+          <ul>
+            <li><a href="/work/fire-recruitment-australia/">Fire Recruitment Australia</a></li>
+            <li><a href="/work/t-ranz/">T-Ranz</a></li>
+            <li><a href="/work/pqm-nstn/">PQM for NSTN</a></li>
+            <li><a href="/work/realbex/">Realbex</a></li>
+            <li><a href="/work/dosheats/">DoshEats</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/how-we-work/">How We Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="https://blog.binary-fusion.com">Insights</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-offices">
+        <div><strong>Dhaka, Bangladesh (HQ)</strong><p>House 31, Road 1, Block B, Aftab Nagar, Dhaka 1212</p></div>
+        <div><strong>Sydney, Australia</strong><p>7A Narooma Street, Gregory Hills, NSW 2557</p></div>
+        <div><strong>Atlanta, USA</strong><p>695 Mansell Rd, Ste. 230, Roswell, GA 30076</p></div>
+        <!-- TODO: [FILL: UK office, if listing] -->
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-badges">
+          <a href="https://clutch.co/profile/binary-fusion">★ 5.0 on Clutch</a>
+          <!-- TODO: confirm Clutch profile URL -->
+          <span>Laravel Certified</span>
+          <span>AWS Certified</span>
+        </div>
+        <p><a href="mailto:sales@binary-fusion.com">sales@binary-fusion.com</a> · © 2026 Binary Fusion. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta glass"><a class="btn btn--primary" href="/contact/">Book an intro call</a></div>
+
+  <script src="/assets/js/main.js?v=5" defer></script>
+</body>
+</html>

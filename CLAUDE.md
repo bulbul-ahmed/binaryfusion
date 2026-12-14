@@ -150,3 +150,10 @@ doc. Canonical `https://binary-fusion.com`. OG + twitter:card. JSON-LD: Organiza
 Home first → owner reviews in browser → FRA case study (template) → pause →
 remaining pages → sitemap.xml/robots/404/favicon/TODO.md → acceptance checklist.
 Check `TODO.md` for open fills before claiming any page done.
+
+**15 Dec 2026:** all 17 pages + 404/sitemap/robots built (owner asked to skip the FRA
+pause). Home's former inline `<style>` now lives in `styles.css` §25; inner-page
+components in §26 (`.phero` light page hero, `.chero` dark case hero + `.snap` bar,
+`.split` sticky-heading editorial, `.icard`, `.ccard`, `.hub-row`, `.phase`,
+`.next-proj`, contact form). Header/drawer/footer are copied verbatim from Home into
+every page — change them everywhere at once.

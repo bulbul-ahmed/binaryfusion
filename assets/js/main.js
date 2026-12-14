@@ -174,4 +174,46 @@
       markTilt.style.filter = "";      // back to centered base glow
     });
   }
+
+  /* Mobile sticky CTA bar — appears after the hero, hides over the closing CTA */
+  var sticky = document.querySelector(".sticky-cta");
+  if (sticky) {
+    var heroEnd = document.querySelector(".phero, .chero");
+    var closing = document.querySelector(".cta");
+    var closingIn = false;
+    if (closing && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        closingIn = en[0].isIntersecting; tick();
+      }).observe(closing);
+    }
+    var tick = function () {
+      var past = heroEnd ? heroEnd.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
+      sticky.classList.toggle("is-active", past && !closingIn);
+    };
+    window.addEventListener("scroll", tick, { passive: true });
+    tick();
+  }
+
+  /* Contact form — client-side validation (endpoint wired later) */
+  var form = document.querySelector("form[data-validate]");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      var ok = true, firstBad = null;
+      form.querySelectorAll("[required]").forEach(function (el) {
+        var field = el.closest(".form-field");
+        var bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+        if (field) field.classList.toggle("is-invalid", bad);
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
+        if (bad && !firstBad) firstBad = el;
+        if (bad) ok = false;
+      });
+      if (!ok) { e.preventDefault(); firstBad.focus(); return; }
+      if (form.getAttribute("action") === "#") {
+        e.preventDefault();
+        var status = form.querySelector(".form-status");
+        if (status) { status.hidden = false; status.focus(); }
+        form.reset();
+      }
+    });
+  }
 })();

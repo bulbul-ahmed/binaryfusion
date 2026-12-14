@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://binary-fusion.com/sitemap.xml

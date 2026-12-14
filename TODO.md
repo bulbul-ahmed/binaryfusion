@@ -27,8 +27,7 @@ location. Nothing bracketed is visible on any page. Resolve before publishing.
 - [ ] **Insights teaser** — copy doc asks for "three latest posts, titles + dates only";
       no posts available, section renders heading + All insights link only. Wire feed
       or hardcode three real titles. (Section 10)
-- [ ] **og:image** — points at `/assets/img/work/fra-dashboard.png` which is still a
-      placeholder slot. (head)
+- [x] **og:image** — now points at the real `/assets/img/work/fra-dashboard.jpg` (all pages).
 
 ## Screenshots — `/assets/img/work/` (all pages)
 
@@ -41,16 +40,54 @@ below the fold):
 - [ ] `tranz-vehicles.png` — what-we-build card
 - [ ] `pqm-platform.png` — what-we-build card
 - [ ] `dosheats-app.png` — what-we-build card
-- [ ] `fra-aptitude.png` · `fra-cognify.png` · `fra-personality.png` ·
-      `tranz-report.png` · `realbex-platform.png` — used on case-study pages (not built yet)
+- [ ] `fra-aptitude.png` · `fra-cognify.png` — FRA case, "What we built" two-up
+- [ ] `tranz-vehicles.png` · `tranz-report.png` — T-Ranz case, "What we built"
+- [ ] `pqm-platform.png` · `realbex-platform.png` · `dosheats-app.png` — case-study hero frames
+      (Work index + service cards show client logos for these until screenshots exist)
+- [x] FRA iOS screens — `fra-ios-1..3.jpg` (600w JPG, from `assets/img/FRA/iOS*.png`) used in FRA case
 
-## Deferred to later build phases (per build order)
+## Site-wide wiring
 
-- [ ] Contact form endpoint (`action="#"`, client-side validation only) — when
-      `/contact/` is built
-- [ ] `sitemap.xml`, `robots.txt`, `404.html` — build order step 8
-- [ ] Remaining copy-doc markers on unbuilt pages (case studies, services, How We
-      Work, About, Contact) — logged when each page is built
+- [ ] **Contact form endpoint** — `/contact/` form posts to `action="#"`; client-side
+      validation + on-page confirmation only. Wire Formspree / HubSpot / own endpoint.
+- [ ] **Booking link** — "Book a 30-minute intro call" on `/contact/` is a `mailto:`;
+      swap for Calendly (or similar). All other "Book" CTAs go to `/contact/`.
+- [ ] **Privacy policy** (+ terms) — not in copy doc; needed before the form collects
+      data (UK/EU GDPR, AU Privacy Act). Owner/legal to supply; add footer link.
+- [x] `sitemap.xml`, `robots.txt`, `404.html` built (404 copy not in doc — confirm).
+
+## Case studies (`/work/*/`)
+
+- [ ] **FRA** — [CONFIRM stack list] (rendered: Laravel, Flutter, AWS, Firebase) ·
+      [FILL dates] for engagement · [FILL outcome metrics: candidates trained,
+      completion/success, app ratings] · real App Store / Play links (Home)
+- [ ] **T-Ranz** — [CONFIRM] stack (rendered) · [FILL bookings / hours saved]
+- [ ] **PQM** — [CONFIRM] stack (rendered) · [FILL dates] (engagement omitted) ·
+      [FILL schools / learners]
+- [ ] **Realbex** — [CONFIRM] stack + [FILL] engagement (both omitted from snapshot) ·
+      [FILL usage metrics]
+- [ ] **DoshEats** — [CONFIRM] stack + [FILL] engagement (both omitted) ·
+      [FILL order volume / restaurant count]
+- [ ] **Permissions** — client naming + screenshots for all five cases
+
+## Services & solutions
+
+- [ ] Custom Software FAQ — [CONFIRM ranges] ($10k–$40k / $40k–$150k+) — rendered
+- [ ] Mobile FAQ — [CONFIRM ranges] ($12k–$35k / $35k–$100k+) — rendered
+- [ ] Training solution FAQ — [CONFIRM ranges] ($25k–$40k) — rendered; FAQ question
+      drops the literal "/ [tool]" placeholder
+- [ ] Team Augmentation — [CONFIRM trial terms] · [CONFIRM overlap policy] ·
+      [CONFIRM buyout policy] — copy rendered as written
+- [ ] Work index `/work/` — no copy in doc; uses Home "What we build" H2 + intro and
+      each case's H1 as card text. Confirm.
+
+## Company pages
+
+- [ ] How We Work — [CONFIRM] overlap guarantee · [CONFIRM publishing price anchors]
+- [ ] About — [FILL own product names] (sentence omitted) · [FILL + UK office] ·
+      [CONFIRM founder name format + photo] (rendered "— Bulbul, Founder & CEO")
+- [ ] Contact — [FILL proposal turnaround days] ("within X business days" omitted) ·
+      [FILL UK] office
 
 ## Home — T-Ranz featured block (`/index.html`, Section 4b)
 
