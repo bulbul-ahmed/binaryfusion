@@ -553,3 +553,29 @@ Re-verified in Chromium: axe is clean on Home, Services, FRA case study, Contact
 | M-12 | ✅ | `.page-h1` matches the H1 token: 600, `clamp(2.6rem,5vw,4.75rem)`, −0.02em. `.feat-stat strong` is 600. |
 | M-13 | ◐ | 39 off-scale padding/margin/gap values snapped to the scale (18→16, 20/22/26→24, 28/36→32, 40/44→48, 56→64), and the inline `margin-top:56px` is now a class. Values of 10, 12 and 14 px inside small components (chips, pills, icon gaps) are left as they are. |
 | M-14 | → | Handled on the `seo-perf-fixes` branch (deferred hero script, self-hosted fonts, WebP fallback). |
+
+### Minor and Polish applied (15 Dec 2026, third pass)
+
+Re-verified in Chromium at 1440 and 390: axe is clean on Home, 404, Work, Services and How We Work; no sideways scroll.
+
+| Item | Status | Change |
+|---|---|---|
+| m-01 | → | Card titles become h2 on the `seo-perf-fixes` branch. |
+| m-02 | ✅ | Done in the first pass (`.btn--sm` 44 px). |
+| m-03 | ✅ | Testimonial card and quote are left-aligned. |
+| m-04 | n/a | The "View … case study" labels no longer exist on Home. |
+| m-05, m-08 | ✗ | Copy changes ("Details", module and step counts) need owner sign-off. |
+| m-06 | ✅ | `.spx-wrap` and `.ccard-media` use the `#F4F9FE` → paper tint; the off-token blues are gone. |
+| m-07 | ✅ | FRA/T-Ranz stat labels: `display:block; line-height:1.4`. |
+| m-09 | ✅ | 404 has a third route, "Book an intro call" → `/contact/`. |
+| m-10 | ✗ | Left as is: every service hero has a single primary, so the AI page is consistent with its siblings. |
+| m-11 | ✅ | Each `.spx-rail` has `aria-controls` pointing at its panel body. |
+| m-12 | ✅ | "Read the blog" carries a visually hidden "(opens in new tab)". |
+| m-13 | ✅ | Hover lift removed from non-link cards (`.diff-card`, `.stack-card`, `.spx-mini`, `.icard` without a link). |
+| m-14 | ✅ | `.spx-eyebrow` and `.build-eyebrow` match the eyebrow token (13 px / 500 / .08em slate). The four chips share one style. |
+| p-01 | ✅ | "Why us" card headings use `text-wrap: pretty`. |
+| p-05 | ✅ | Footer badges: tighter gap, no mid-badge wrapping. |
+| p-06 | ✅ | Inactive process bead border is ink .45 (3:1). |
+| p-08 | ✅ | Already `noindex, nofollow` on the three preview files. |
+| p-02 | → | Covered by the deferred hero loader on `seo-perf-fixes`. |
+| p-03, p-04, p-07 | ✗ | Design and copy calls for the owner (ink "Why us" card, Work H1, hero eyebrow colour). |
