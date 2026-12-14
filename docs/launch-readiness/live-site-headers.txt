@@ -1,0 +1,41 @@
+# Live site response headers — captured 2026-12-15 (cookie values redacted)
+=== https://binary-fusion.com/
+HTTP/2 200 
+x-powered-by: PHP/8.3.37
+access-control-allow-origin: *
+cache-control: no-cache, private
+set-cookie: XSRF-TOKEN=<redacted>
+=== http://binary-fusion.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://binary-fusion.com/
+=== https://www.binary-fusion.com/
+HTTP/2 200 
+x-powered-by: PHP/8.3.37
+access-control-allow-origin: *
+cache-control: no-cache, private
+set-cookie: XSRF-TOKEN=<redacted>
+=== http://www.binary-fusion.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://www.binary-fusion.com/
+=== https://binary-fusion.com/sitemap.xml
+HTTP/2 404 
+x-powered-by: PHP/8.3.37
+cache-control: no-cache, private
+server: cloudflare
+=== https://binary-fusion.com/robots.txt
+HTTP/2 200 
+server: cloudflare
+cache-control: max-age=14400
+=== https://binary-fusion.com/blog
+HTTP/2 500 
+x-powered-by: PHP/8.3.37
+cache-control: no-cache, private
+set-cookie: XSRF-TOKEN=<redacted>
+=== https://binary-fusion.com/.well-known/security.txt
+HTTP/2 404 
+x-powered-by: PHP/8.3.37
+cache-control: no-cache, private
+server: cloudflare
+=== https://blog.binary-fusion.com/
+HTTP/2 200 
+server: cloudflare

@@ -1,0 +1,46 @@
+# Public DNS for binary-fusion.com — captured 2026-12-15 (dig +short)
+--- A
+172.67.190.207
+104.21.20.16
+--- AAAA
+2606:4700:3036::6815:1410
+2606:4700:3034::ac43:becf
+--- NS
+anuj.ns.cloudflare.com.
+lia.ns.cloudflare.com.
+--- MX
+0 mail.binary-fusion.com.
+--- TXT
+"v=spf1 +a +mx +ip4:104.219.248.44 +ip4:104.219.248.46 include:spf.web-hosting.com include:spf.mtasv.net ~all"
+"google-site-verification=FsNd2attcFcjTmloV5a-1GvO1g0eVebgbOIg1oL-WMw"
+"google-site-verification=dPhy01LOQ8PWGRTkoJacKGh4DCw5jdfVQMP9FKBH1DM"
+"google-site-verification=q9vc6DZEysCukn3ywH89DjGN_zKEz0371JNMP8UXkYc"
+"google-site-verification=r5DpRDuFXKWspHzuye3ApG3EHSVzX9jPUw60Ie43u2I"
+--- CAA
+--- mail.binary-fusion.com A
+104.219.248.46
+--- PTR 104.219.248.44
+44.0-25.248.219.104.in-addr.arpa.
+server139.web-hosting.com.
+--- www / blog A
+172.67.190.207
+104.21.20.16
+104.21.20.16
+172.67.190.207
+--- _dmarc TXT
+"v=DMARC1; p=none;"
+--- DKIM selectors found (default, s1, s2)
+"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0LL21cRvWbtOuiWK1
+s1.domainkey.u110569014.wl015.sendgrid.net.
+s2.domainkey.u110569014.wl015.sendgrid.net.
+--- _mta-sts / _smtp._tls (empty = none)
+--- whois
+   Creation Date: 2021-02-26T14:50:39Z
+   Registry Expiry Date: 2027-02-26T14:50:39Z
+   Registrar: GoDaddy.com, LLC
+Creation Date: 2021-02-26T09:50:39Z
+--- TLS cert
+issuer=C=US, O=Google Trust Services, CN=WE1
+notBefore=Nov 12 04:17:27 2026 GMT
+notAfter=Feb 10 05:17:23 2027 GMT
+subject=CN=binary-fusion.com

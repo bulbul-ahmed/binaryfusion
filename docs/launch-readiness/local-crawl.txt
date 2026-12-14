@@ -1,0 +1,55 @@
+== PAGE TABLE ==
+200 /                                                    h1=1 t= 51 d=139 canon=Y og=Y tw=Y robots=- noalt=0 todoC=13 ld=Organization,WebSite
+200 /404.html                                            h1=1 t= 30 d= 49 canon=N og=Y tw=Y robots=noindex noalt=0 todoC=4 ld=
+200 /about/                                              h1=1 t= 19 d=140 canon=Y og=Y tw=Y robots=- noalt=0 todoC=6 ld=BreadcrumbList
+200 /contact/                                            h1=1 t= 21 d=141 canon=Y og=Y tw=Y robots=- noalt=0 todoC=7 ld=BreadcrumbList
+200 /how-we-work/                                        h1=1 t= 41 d=130 canon=Y og=Y tw=Y robots=- noalt=0 todoC=5 ld=BreadcrumbList
+200 /services/                                           h1=1 t= 45 d=131 canon=Y og=Y tw=Y robots=- noalt=0 todoC=3 ld=BreadcrumbList
+200 /services/ai-development/                            h1=1 t= 44 d=137 canon=Y og=Y tw=Y robots=- noalt=0 todoC=3 ld=BreadcrumbList,FAQPage,Service
+200 /services/custom-software-development/               h1=1 t= 43 d=146 canon=Y og=Y tw=Y robots=- noalt=0 todoC=4 ld=BreadcrumbList,FAQPage,Service
+200 /services/mobile-app-development/                    h1=1 t= 62 d=139 canon=Y og=Y tw=Y robots=- noalt=0 todoC=4 ld=BreadcrumbList,FAQPage,Service
+200 /services/team-augmentation/                         h1=1 t= 37 d=139 canon=Y og=Y tw=Y robots=- noalt=0 todoC=4 ld=BreadcrumbList,FAQPage,Service
+200 /services/ui-ux-design/                              h1=1 t= 52 d=126 canon=Y og=Y tw=Y robots=- noalt=0 todoC=3 ld=BreadcrumbList,FAQPage,Service
+200 /solutions/training-and-assessment-platforms/        h1=1 t= 51 d=135 canon=Y og=Y tw=Y robots=- noalt=0 todoC=4 ld=BreadcrumbList,FAQPage,Service
+200 /work/                                               h1=1 t= 28 d=144 canon=Y og=Y tw=Y robots=- noalt=0 todoC=4 ld=BreadcrumbList
+200 /work/dosheats/                                      h1=1 t= 46 d=130 canon=Y og=Y tw=Y robots=- noalt=0 todoC=6 ld=BreadcrumbList,Article
+200 /work/fire-recruitment-australia/                    h1=1 t= 42 d=134 canon=Y og=Y tw=Y robots=- noalt=0 todoC=7 ld=BreadcrumbList,Article
+200 /work/pqm-nstn/                                      h1=1 t= 42 d=133 canon=Y og=Y tw=Y robots=- noalt=0 todoC=6 ld=BreadcrumbList,Article
+200 /work/realbex/                                       h1=1 t= 44 d=115 canon=Y og=Y tw=Y robots=- noalt=0 todoC=6 ld=BreadcrumbList,Article
+200 /work/t-ranz/                                        h1=1 t= 42 d=139 canon=Y og=Y tw=Y robots=- noalt=0 todoC=7 ld=BreadcrumbList,Article
+
+== CANONICAL / OG CHECK ==
+og:image values: ['https://binary-fusion.com/assets/img/work/fra-og.jpg', 'https://binary-fusion.com/assets/img/work/tranz-og.jpg']
+
+== CHROME HASHES (header/drawer/footer) ==
+header {'a2a07c0d': (18, '...')}
+drawer {'7a2496ae': (18, '...')}
+footer {'56681484': (18, '...')}
+
+== BROKEN INTERNAL REFS / ANCHORS ==
+  /: <a href="#"> (hidden)
+  /: <a href="#"> (hidden)
+  /contact/: <form action="#">
+total issues: 3
+
+== EXTERNAL URLS ==
+  https://binary-fusion.com/  (1 pages)
+  https://binary-fusion.com/about/  (1 pages)
+  https://binary-fusion.com/contact/  (1 pages)
+  https://binary-fusion.com/how-we-work/  (1 pages)
+  https://binary-fusion.com/services/  (1 pages)
+  https://binary-fusion.com/services/ai-development/  (1 pages)
+  https://binary-fusion.com/services/custom-software-development/  (1 pages)
+  https://binary-fusion.com/services/mobile-app-development/  (1 pages)
+  https://binary-fusion.com/services/team-augmentation/  (1 pages)
+  https://binary-fusion.com/services/ui-ux-design/  (1 pages)
+  https://binary-fusion.com/solutions/training-and-assessment-platforms/  (1 pages)
+  https://binary-fusion.com/work/  (1 pages)
+  https://binary-fusion.com/work/dosheats/  (1 pages)
+  https://binary-fusion.com/work/fire-recruitment-australia/  (1 pages)
+  https://binary-fusion.com/work/pqm-nstn/  (1 pages)
+  https://binary-fusion.com/work/realbex/  (1 pages)
+  https://binary-fusion.com/work/t-ranz/  (1 pages)
+  https://blog.binary-fusion.com  (18 pages)
+  https://clutch.co/profile/binary-fusion  (18 pages)
+  https://realbex.com  (1 pages)
