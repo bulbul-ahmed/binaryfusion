@@ -81,7 +81,7 @@ PASS / FAIL / UNKNOWN. UNKNOWN = needs owner information or access.
 | Office details | PASS (one label to confirm) | footer `contact/index.html:225-227` matches the old site's three addresses; JSON-LD matches. Copy doc calls the US office "Atlanta", the page says "Roswell, GA" |
 | Booking link | **FAIL** | "Book a 30-minute intro call" is a `mailto:` (`contact/index.html:158-159`); OWNER INPUT NEEDED: Q5 |
 
-**Recommended form set-up** (static site, no backend): a hosted form endpoint — Formspree or Basin — with (a) submissions stored in the service dashboard as the backup copy, (b) notification email to the sales inbox plus one second person, (c) auto-reply from the service, (d) a honeypot field and the service's spam filter; add Cloudflare Turnstile (invisible, no cookies) only if spam gets through. Keep the page working without JS by giving the form a real `action` and a `/contact/thanks/` page as the redirect target; let the script enhance it with `fetch` and the inline status. Cost on the 14 KB JS budget: about 0.4 KB (current `main.js` is 12.3 KB).
+**Recommended form set-up** (static site, no backend): a hosted form endpoint — Formspree or Basin — with (a) submissions stored in the service dashboard as the backup copy, (b) notification email to the sales inbox plus one second person, (c) auto-reply from the service, (d) a honeypot field and the service's spam filter; add Cloudflare Turnstile (invisible, no cookies) only if spam gets through. Keep the page working without JS by giving the form a real `action` and a `/contact/thanks/` page as the redirect target; let the script enhance it with `fetch` and the inline status. Cost on the 14 KB JS budget: about 0.4 KB (current `main.js` is 13.7 KB — trim the preview-variant code first).
 
 **End-to-end test script for the owner** (run on staging, then again on production right after launch):
 
@@ -165,7 +165,7 @@ Not legal advice — items marked "legal review" need a qualified person.
 | Conversion goals and UTM rules | drafted | §8 |
 | Search Console / Bing | UNKNOWN | Q9 |
 | Google Business Profile per office | UNKNOWN | Q10. NAP on the site to match exactly: see §8.3 |
-| JS budget | PASS (tight) | `main.js` 12.3 KB of 14 KB; the event code fits in about 0.6 KB. Home also carries two inline scripts outside that count |
+| JS budget | PASS (very tight) | `main.js` is 13.7 KB of 14 KB after absorbing Home's two inline scripts. Analytics event code (about 0.6 KB) and form `fetch` (about 0.4 KB) will not fit without trimming — e.g. remove the `?orbs=` / `?hero=` preview code |
 
 **Recommendation: Plausible** (or Fathom). No cookies, so no consent banner and no new UI; EU-hosted; outbound-link, file-download and 404 tracking built in; custom events and goals for the form. Cost: about US$9–19 a month; script about 1–3 KB, loaded from their domain (or proxied through the host), outside `main.js`. Cloudflare Web Analytics is free and also cookieless, but has no custom events, so it cannot count form conversions. GA4 with consent mode is free and keeps the existing property's history, but needs a consent banner for UK/EU visitors, loads roughly 130 KB of script, and loses the visitors who decline. Keep the old GA4 property read-only for year-on-year comparison.
 
@@ -190,7 +190,7 @@ Not legal advice — items marked "legal review" need a qualified person.
 | Deploy process, rollback, backups | **FAIL** | undefined. Q8. Repo has a GitHub remote (`origin`), so git-connected deploys are possible |
 | Hero bundle rebuild documented | PASS | `tools/build-hero-mark.sh`, `CLAUDE.md` |
 | Staging protected from indexing | UNKNOWN | no staging exists. Cloudflare Pages preview URLs send `X-Robots-Tag: noindex`; add Cloudflare Access for a password |
-| Home inline scripts | note | `index.html:831` (deferred loader for the hero bundle) and `index.html:845` (service panels). They are why the CSP needs `'unsafe-inline'` or two hashes, and they sit outside the 14 KB count. Move both into `main.js` (about 1 KB; budget allows it) |
+| Home inline scripts | PASS | moved into `main.js` on 15 Dec. No page has an executable inline script now (JSON-LD blocks are data). The hero bundle URL and its `?v=` live on `#hero-mark[data-src]` in `index.html`. `_headers` can drop `'unsafe-inline'` from `script-src` |
 
 ### 3.7 Final QA sweep
 
@@ -376,7 +376,7 @@ Check the orphan-image list against the merged release before using the `rm` lin
 
 Built from what the pages load today: own CSS and JS, one ES module, inline `style="…"` attributes on every page, a `<noscript><style>` block, one `data:` SVG in the stylesheet, JSON-LD blocks (not executed, not affected by `script-src`), WebGL with no `eval`, workers or blobs.
 
-This replaces the report-only policy now in `_headers`. Assumptions: fonts self-hosted (done), Home's two inline scripts moved into `main.js`, Formspree and Plausible chosen. Swap the two hosts if other services are picked.
+This replaces the report-only policy now in `_headers`. Assumptions: fonts self-hosted (done), Home's two inline scripts moved into `main.js` (done), Formspree and Plausible chosen. Swap the two hosts if other services are picked.
 
 ```text
 /*
@@ -408,7 +408,6 @@ This replaces the report-only policy now in `_headers`. Assumptions: fonts self-
 
 Notes:
 - `style-src 'unsafe-inline'` is needed for the inline `style` attributes and the `<noscript>` block. It is the one justified exception; scripts stay strict. Removing it means moving about 40 inline styles into `styles.css`.
-- If Home's two inline scripts stay in the page, add both hashes: `script-src 'self' 'sha256-…' 'sha256-…'`, and recompute on every edit.
 - `_headers` today uses `interest-cohort=()` in Permissions-Policy; that name is retired — use `browsing-topics=()`.
 - If a booking tool is embedded (not just linked): add its host to `frame-src` and `script-src`.
 - Roll out as `Content-Security-Policy-Report-Only` on staging first, click through all 18 pages with the console open, then enforce.

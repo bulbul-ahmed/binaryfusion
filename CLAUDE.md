@@ -64,7 +64,7 @@ Richer + bluer than the original "quiet" spec, but NOT a full dark theme.
   first-frame on reduced-motion. Three.js r0.167 **vendored locally** at
   `assets/js/vendor/three.module.js` (NO runtime CDN). Look is editable in hero-mark.js
   → `STYLES.sapphire` (gem colours, `extrude`, env `soft` lights) · `buildBackdrop()`.
-  Renders into `#hero-mark canvas`. Home loads the minified bundle `assets/js/hero-mark.bundle.js` via a small inline loader after `load` + idle (never competes with LCP) (hero-mark.js + used Three.js, ~510KB/135KB gz): after editing hero-mark.js run `tools/build-hero-mark.sh`, then bump `hero-mark.bundle.js?v=N` in index.html.
+  Renders into `#hero-mark canvas`. Home loads the minified bundle `assets/js/hero-mark.bundle.js` via a loader in `main.js` (reads `#hero-mark[data-src]`) after `load` + idle (never competes with LCP) (hero-mark.js + used Three.js, ~510KB/135KB gz): after editing hero-mark.js run `tools/build-hero-mark.sh`, then bump `hero-mark.bundle.js?v=N` in index.html.
   Reference variants (not default) via `?mark=original` (pale blue-glass crystal) ·
   `crystal` · `frost` · `chrome` · `glass` · `ai` (owner-rejected: looked cheap) ·
   `prism` (full rainbow — breaks the 3-blues rule, preview only). Static-PNG/APNG mark

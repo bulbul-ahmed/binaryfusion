@@ -1,7 +1,7 @@
 #!/bin/sh
 # Rebuild the minified 3D hero bundle after editing assets/js/hero-mark.js.
 # Output: assets/js/hero-mark.bundle.js (hero-mark.js + only the Three.js code it uses).
-# Then bump hero-mark.bundle.js?v=N in index.html.
+# Then bump hero-mark.bundle.js?v=N on #hero-mark[data-src] in index.html.
 set -e
 cd "$(dirname "$0")/.."
 TMP=$(mktemp -d)

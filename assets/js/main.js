@@ -287,4 +287,41 @@
       }
     });
   }
+
+  /* 3D hero mark (Home): load the WebGL bundle only after the page has loaded and the
+     main thread is idle, so it never competes with first paint. URL + ?v= live on
+     #hero-mark[data-src] in index.html. */
+  var mark = document.getElementById("hero-mark");
+  if (mark && mark.getAttribute("data-src")) {
+    var loadMark = function () {
+      var s = document.createElement("script");
+      s.type = "module";
+      s.src = mark.getAttribute("data-src");
+      document.body.appendChild(s);
+    };
+    var whenIdle = function () {
+      if ("requestIdleCallback" in window) requestIdleCallback(loadMark, { timeout: 2000 });
+      else setTimeout(loadMark, 200);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  }
+
+  /* Service panels (Home): rails open one panel at a time */
+  var spx = document.querySelector(".spx");
+  if (spx) {
+    var spxPanels = [].slice.call(spx.querySelectorAll(".spx-panel"));
+    spx.addEventListener("click", function (e) {
+      var rail = e.target.closest(".spx-rail");
+      if (!rail) return;
+      var active = rail.closest(".spx-panel");
+      spxPanels.forEach(function (p) {
+        var on = p === active;
+        p.classList.toggle("is-active", on);
+        var r = p.querySelector(".spx-rail");
+        r.setAttribute("aria-expanded", on ? "true" : "false");
+        r.tabIndex = on ? -1 : 0;
+      });
+    });
+  }
 })();
