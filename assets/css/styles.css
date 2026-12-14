@@ -1566,6 +1566,7 @@ a:hover { text-decoration: underline; }
 .build-feature p { font-size: 17px; color: var(--slate); max-width: 46ch; margin-bottom: 28px; }
 .build-feat-tag { display: inline-block; align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: rgba(0,122,191,0.1); color: var(--brand-blue); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
 .build-shot { position: relative; }
+.build-shot .frame img { display: block; width: 100%; height: auto; }
 .build-shot::before { content: ""; position: absolute; inset: 8% 4%; background: var(--brand-gradient); filter: blur(48px); opacity: 0.2; z-index: -1; border-radius: 30%; }
 
 .build-allcta { text-align: center; margin-top: 48px; }
