@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,6 +102,14 @@
     ]
   }
   </script>
+  <noscript><style>
+    /* no JS: the menu button can't open the drawer, so show the nav links inline under the header */
+    @media (max-width: 1023px) {
+      .menu-btn { display: none !important; }
+      #drawer[hidden] { display: block !important; position: static; padding: 112px 24px 0; opacity: 1; transform: none; background: var(--paper); }
+    }
+    .hero-mark-fallback[hidden] { display: block !important; }
+  </style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -180,19 +188,19 @@
             <li><strong>4 countries</strong><small>platforms in production</small></li>
             <li><strong>Certified</strong><small>Laravel &amp; AWS engineers</small></li>
           </ul>
-          <a class="clutch glass glass--dark" href="https://clutch.co/profile/binary-fusion" target="_blank" rel="noopener" aria-label="Rated 5.0 on Clutch">
+          <a class="clutch glass glass--dark" href="https://clutch.co/profile/binary-fusion" target="_blank" rel="noopener">
             <!-- TODO: confirm Clutch profile URL -->
             <span class="clutch-stars" aria-hidden="true">★★★★★</span>
             <span class="clutch-num">5.0</span>
             <span class="clutch-div" aria-hidden="true"></span>
             <span class="clutch-txt">Rated on</span>
-            <img class="clutch-logo" src="/assets/img/brand/clutch-logo.png" alt="Clutch" width="59" height="17">
+            <img class="clutch-logo" src="/assets/img/brand/clutch-logo.png" alt="Clutch" width="59" height="17"><span class="sr-only"> (opens in new tab)</span>
           </a>
         </div>
         <div class="hero-shots">
           <div class="brandstage" aria-hidden="true">
             <div class="brandmark brandmark--3d">
-              <div id="hero-mark"><canvas></canvas></div>
+              <div id="hero-mark"><img class="hero-mark-fallback" src="/assets/img/brand/binary-fusion-mark-3d-static.png" alt="" width="1024" height="1024" hidden><canvas></canvas></div>
             </div>
           </div>
         </div>
@@ -281,7 +289,6 @@
                 </div>
                 <div class="spx-actions">
                   <a class="btn btn--primary spx-cta" href="/services/custom-software-development/">Explore service<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-                  <div class="spx-nav"><button class="spx-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="spx-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
                 </div>
               </div>
             </article>
@@ -300,7 +307,6 @@
                 </div>
                 <div class="spx-actions">
                   <a class="btn btn--primary spx-cta" href="/services/mobile-app-development/">Explore service<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-                  <div class="spx-nav"><button class="spx-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="spx-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
                 </div>
               </div>
             </article>
@@ -319,7 +325,6 @@
                 </div>
                 <div class="spx-actions">
                   <a class="btn btn--primary spx-cta" href="/services/ui-ux-design/">Explore service<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-                  <div class="spx-nav"><button class="spx-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="spx-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
                 </div>
               </div>
             </article>
@@ -338,7 +343,6 @@
                 </div>
                 <div class="spx-actions">
                   <a class="btn btn--primary spx-cta" href="/services/ai-development/">Explore service<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-                  <div class="spx-nav"><button class="spx-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="spx-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
                 </div>
               </div>
             </article>
@@ -357,7 +361,6 @@
                 </div>
                 <div class="spx-actions">
                   <a class="btn btn--primary spx-cta" href="/services/team-augmentation/">Explore service<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
-                  <div class="spx-nav"><button class="spx-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="spx-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
                 </div>
               </div>
             </article>
@@ -824,10 +827,10 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=7" defer></script>
-  <script type="module" src="/assets/js/hero-mark.bundle.js?v=25"></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
+  <script type="module" src="/assets/js/hero-mark.bundle.js?v=26"></script>
   <script>
-    /* enhanced service panels — rails open + prev/next nav */
+    /* enhanced service panels — rails open one panel at a time */
     (function () {
       var group = document.querySelector('.spx');
       if (!group) return;
@@ -845,9 +848,6 @@
       group.addEventListener('click', function (e) {
         var rail = e.target.closest('.spx-rail');
         if (rail) { open(panels.indexOf(rail.closest('.spx-panel'))); return; }
-        var cur = panels.findIndex(function (p) { return p.classList.contains('is-active'); });
-        if (e.target.closest('.spx-next')) open(cur + 1);
-        else if (e.target.closest('.spx-prev')) open(cur - 1);
       });
     })();
 

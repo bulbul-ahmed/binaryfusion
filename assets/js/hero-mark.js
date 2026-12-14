@@ -430,6 +430,7 @@ const ENV_GRAD = [
   new ResizeObserver(() => {
     renderer.setSize(W(), H(), false);
     camera.aspect = W() / H(); camera.updateProjectionMatrix();
+    renderer.render(scene, camera); // setSize clears the buffer — redraw (reduced motion has no loop)
   }).observe(wrap);
 
   pivot.rotation.y = 0.55;
@@ -461,4 +462,9 @@ const ENV_GRAD = [
   new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; run(); }).observe(wrap);
   document.addEventListener("visibilitychange", run);
   run();
-})().catch(err => { window.__bfError = err.message; });
+})().catch(err => {
+  // WebGL unavailable (blocklisted GPU, VDI, lockdown): show the static render instead of an empty hero
+  window.__bfError = err.message;
+  const fb = document.querySelector("#hero-mark .hero-mark-fallback");
+  if (fb) fb.hidden = false;
+});

@@ -225,16 +225,19 @@
   var sticky = document.querySelector(".sticky-cta");
   if (sticky) {
     var heroEnd = document.querySelector(".phero, .chero");
-    var closing = document.querySelector(".cta");
-    var closingIn = false;
-    if (closing && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) {
-        closingIn = en[0].isIntersecting; tick();
-      }).observe(closing);
+    /* hide while the closing CTA or the footer is on screen (never cover the footer) */
+    var endZones = [document.querySelector(".cta"), document.querySelector(".footer")].filter(Boolean);
+    var inView = new Set();
+    if ("IntersectionObserver" in window) {
+      var zoneIO = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting) inView.add(x.target); else inView.delete(x.target); });
+        tick();
+      });
+      endZones.forEach(function (z) { zoneIO.observe(z); });
     }
     var tick = function () {
       var past = heroEnd ? heroEnd.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
-      sticky.classList.toggle("is-active", past && !closingIn);
+      sticky.classList.toggle("is-active", past && inView.size === 0);
     };
     window.addEventListener("scroll", tick, { passive: true });
     tick();
