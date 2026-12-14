@@ -579,3 +579,7 @@ Re-verified in Chromium at 1440 and 390: axe is clean on Home, 404, Work, Servic
 | p-08 | ✅ | Already `noindex, nofollow` on the three preview files. |
 | p-02 | → | Covered by the deferred hero loader on `seo-perf-fixes`. |
 | p-03, p-04, p-07 | ✗ | Design and copy calls for the owner (ink "Why us" card, Work H1, hero eyebrow colour). |
+
+### Spacing clean-up (15 Dec 2026, fourth pass)
+
+M-13 is now complete: the last 38 off-scale padding, margin and gap values are snapped (3/5→4, 6/7/9/10→8, 12/13/14→16, 30→32, 60→64). The nav capsule is 8 px taller as a result (78 px desktop, 62 px mobile). Deliberately kept: `scroll-margin-top: 112px` (clears the nav) and the 72 px mobile section padding from the spec. Verified in Chromium at 1440, 390 and 320: no sideways scroll; axe clean on Home, Contact, Services and T-Ranz.
