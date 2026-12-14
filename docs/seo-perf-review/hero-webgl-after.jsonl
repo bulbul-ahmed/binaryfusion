@@ -1,0 +1,2 @@
+{"mode":"gpu","cpu":1,"renderer":"ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)","heroReadyMs":1459,"canvas":{"w":492,"h":492,"css":[328,328]},"top":{"fps":61,"drawsPerSec":301},"scrolledAway":{"fps":61,"drawsPerSec":0},"longTasks":[[655,67]],"totalLongMs":67}
+{"mode":"gpu","cpu":4,"renderer":"ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)","heroReadyMs":1562,"canvas":{"w":492,"h":492,"css":[328,328]},"top":{"fps":61,"drawsPerSec":301},"scrolledAway":{"fps":61,"drawsPerSec":0},"longTasks":[[744,146]],"totalLongMs":146}

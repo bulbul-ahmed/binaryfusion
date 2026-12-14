@@ -1,0 +1,180 @@
+
+## index.html | words 1136
+ T(51): Binary Fusion — Custom Software Development Company
+ D(139): Senior team building enterprise-grade web platforms, mobile apps & SaaS — live in Australia, the UK, US & UAE. Founded 2020. 5.0 on Clutch.
+ canon ['https://binary-fusion.com/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', "Where global enterprises forge what's next."), ('h2', 'Five ways to put a senior team on your roadmap.'), ('h3', 'Custom software development'), ('h3', 'Mobile app development'), ('h3', 'UI/UX design'), ('h3', 'AI development & integration'), ('h3', 'Team augmentation'), ('h2', 'Platforms with real operations inside them.'), ('h3', 'Learning & assessment platforms'), ('h3', 'Booking & operations systems'), ('h3', 'Multi-tenant SaaS products'), ('h3', 'Marketplaces & consumer apps'), ('h2', 'The e-learning centre that gets candidates hired.'), ('h2', 'The operations platform behind a 107-vehicle renta'), ('h2', 'Why companies hire us — and keep us.'), ('h3', 'The people you meet write the code.'), ('h3', 'We run products of our own.'), ('h3', 'You own everything from day one.'), ('h3', 'We stay after launch.'), ('h3', 'The team that builds — and stays.'), ('h2', 'A process you can see into.'), ('h3', 'Discovery'), ('h3', 'Design'), ('h3', 'Build'), ('h3', 'Run'), ('h2', 'The stack we ship with.'), ('h3', 'Frontend'), ('h3', 'Backend'), ('h3', 'Mobile'), ('h3', 'Data'), ('h3', 'Cloud & DevOps'), ('h3', 'AI'), ('h2', 'Notes from the build.'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/', 'og:title': 'Binary Fusion — Custom Software Development Company', 'og:description': 'Senior team building enterprise-grade web platforms, mobile ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [(None, ['Organization', 'WebSite'])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/brand/clutch-logo.png', 'Clutch', '59', '17', None, None), ('/assets/img/clients/FireRecruitmentAustralia.webp', 'Fire Recruitment Australia', '200', '52', 'lazy', None), ('/assets/img/clients/t-ranz.webp', 'T-Ranz Rentals', '352', '80', 'lazy', None), ('/assets/img/clients/pqm.png', 'PQM', '915', '325', 'lazy', None), ('/assets/img/clients/nstn.webp', 'NSTN', '256', '75', 'lazy', None), ('/assets/img/clients/realbex.png', 'Realbex', '283', '63', 'lazy', None), ('/assets/img/clients/dosheats.png', 'DoshEats', '2000', '291', 'lazy', None), ('/assets/img/clients/driveways.png', 'Driveways', '1428', '452', 'lazy', None), ('/assets/img/clients/aargon-logo.png', 'Aargon Collection Agency', '222', '64', 'lazy', None), ('/assets/img/clients/datocomm.png', 'dAtoComm', '600', '343', 'lazy', None), ('/assets/img/clients/yum2go.png', 'Yum2Go', '1008', '341', 'lazy', None), ('/assets/img/clients/pediatric.png', 'Pediatric', '158', '147', 'lazy', None), ('/assets/img/clients/FireRecruitmentAustralia.webp', '', '200', '52', 'lazy', None), ('/assets/img/clients/t-ranz.webp', '', '352', '80', 'lazy', None), ('/assets/img/clients/pqm.png', '', '915', '325', 'lazy', None), ('/assets/img/clients/nstn.webp', '', '256', '75', 'lazy', None), ('/assets/img/clients/realbex.png', '', '283', '63', 'lazy', None), ('/assets/img/clients/dosheats.png', '', '2000', '291', 'lazy', None), ('/assets/img/clients/driveways.png', '', '1428', '452', 'lazy', None), ('/assets/img/clients/aargon-logo.png', '', '222', '64', 'lazy', None), ('/assets/img/clients/datocomm.png', '', '600', '343', 'lazy', None), ('/assets/img/clients/yum2go.png', '', '1008', '341', 'lazy', None), ('/assets/img/clients/pediatric.png', '', '158', '147', 'lazy', None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia stu', '1600', '1084', 'lazy', None), ('/assets/img/clients/FireRecruitmentAustralia.webp', 'Fire Recruitment Australia', '136', '34', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/work/fra-app-1.png', 'Fire Recruitment Australia app', '297', '640', 'lazy', None), ('/assets/img/work/fra-app-2.png', 'Fire Recruitment Australia app', '302', '640', 'lazy', None), ('/assets/img/work/fra-app-3.png', 'Fire Recruitment Australia app', '303', '640', 'lazy', None), ('/assets/img/clients/t-ranz.webp', 'T-Ranz Rentals', '110', '34', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None), ('/assets/img/work/tranz-app-1.jpg', 'T-Ranz Rentals mobile site — h', '430', '922', 'lazy', None), ('/assets/img/work/tranz-app-2.jpg', 'T-Ranz Rentals mobile site — b', '430', '922', 'lazy', None), ('/assets/img/work/tranz-app-3.jpg', 'T-Ranz Rentals mobile site — v', '430', '922', 'lazy', None), ('/assets/img/clients/t-ranz.webp', 'T-Ranz Rentals', '110', '34', 'lazy', None)]
+
+## services/index.html | words 497
+ T(45): Software Development Services — Binary Fusion
+ D(131): Custom software, mobile apps, UI/UX, AI integration & team augmentation — one senior team, full client ownership of code and cloud.
+ canon ['https://binary-fusion.com/services/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Five ways to work with us.'), ('h2', 'Custom Software Development'), ('h2', 'Mobile App Development'), ('h2', 'UI/UX Design'), ('h2', 'AI Development & Integration'), ('h2', 'Team Augmentation'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/', 'og:title': 'Software Development Services — Binary Fusion', 'og:description': 'Custom software, mobile apps, UI/UX, AI integration & team a', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
+
+## services/custom-software-development/index.html | words 885
+ T(43): Custom Software Development — Binary Fusion
+ D(146): We design and build SaaS platforms, LMS systems, booking engines & portals around how you operate. Written scopes, weekly demos, you own the code.
+ canon ['https://binary-fusion.com/services/custom-software-development/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Software built around how you actually operate.'), ('h2', 'When custom is the right call'), ('h2', 'What we build'), ('h3', 'SaaS platforms'), ('h3', 'Learning & assessment systems'), ('h3', 'Booking & operations platforms'), ('h3', 'Portals, CRMs & internal systems'), ('h3', 'Marketplaces'), ('h2', 'How we de-risk a custom build'), ('h2', 'Recent builds'), ('h3', 'Fire Recruitment Australia'), ('h3', 'T-Ranz Rentals'), ('h3', 'Realbex'), ('h2', 'Stack'), ('h2', 'Questions we hear before the first call'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/custom-software-developme', 'og:title': 'Custom Software Development — Binary Fusion', 'og:description': 'We design and build SaaS platforms, LMS systems, booking eng', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None), ('/assets/img/clients/realbex.png', 'Realbex', '283', '63', 'lazy', None)]
+
+## services/mobile-app-development/index.html | words 701
+ T(62): Mobile App Development (iOS, Android, Flutter) — Binary Fusion
+ D(139): iOS & Android apps shipped through store review, with the backend to match. Native Swift/Kotlin or Flutter — with an honest recommendation.
+ canon ['https://binary-fusion.com/services/mobile-app-development/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Apps that make it through review — and keep their '), ('h2', 'When you need us'), ('h2', 'What shipping with us includes'), ('h2', 'Native or cross-platform — the honest answer'), ('h2', 'Recent builds'), ('h3', 'Fire Recruitment Australia'), ('h3', 'DoshEats'), ('h3', 'T-Ranz Rentals'), ('h2', 'Stack'), ('h2', 'Questions we hear before the first call'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/mobile-app-development/', 'og:title': 'Mobile App Development (iOS, Android, Flutter) — Binary Fusi', 'og:description': 'iOS & Android apps shipped through store review, with the ba', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/clients/dosheats.png', 'DoshEats', '2000', '291', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None)]
+
+## services/ui-ux-design/index.html | words 666
+ T(52): UI/UX Design for Enterprise Products — Binary Fusion
+ D(126): Product design for dashboards, data-dense tools & SaaS — by designers who work beside the engineers, so designs ship as drawn.
+ canon ['https://binary-fusion.com/services/ui-ux-design/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Designed for the person who uses it eight hours a '), ('h2', 'Design that survives contact with engineering'), ('h2', 'What we design'), ('h3', 'Enterprise dashboards and admin systems'), ('h3', 'Learning and progress experiences'), ('h3', 'Product design for SaaS and consumer apps'), ('h3', 'Design systems'), ('h2', 'How it runs'), ('h2', 'Proof'), ('h3', 'Fire Recruitment Australia'), ('h3', 'T-Ranz Rentals'), ('h2', 'Questions we hear before the first call'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/ui-ux-design/', 'og:title': 'UI/UX Design for Enterprise Products — Binary Fusion', 'og:description': 'Product design for dashboards, data-dense tools & SaaS — by ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None)]
+
+## services/ai-development/index.html | words 700
+ T(44): AI Development & Integration — Binary Fusion
+ D(137): Assistants on your data, document processing & workflow automation — built into your platform with evaluation, guardrails & cost control.
+ canon ['https://binary-fusion.com/services/ai-development/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'AI features that survive contact with production.'), ('h2', 'What we actually build'), ('h3', 'Assistants grounded in your data'), ('h3', 'Document processing'), ('h3', 'Workflow automation'), ('h3', 'AI inside your product'), ('h2', 'How we keep it honest'), ('h2', 'Where it fits what we build'), ('h2', 'Stack'), ('h2', 'Questions we hear before the first call'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/ai-development/', 'og:title': 'AI Development & Integration — Binary Fusion', 'og:description': 'Assistants on your data, document processing & workflow auto', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
+
+## services/team-augmentation/index.html | words 671
+ T(37): Team Augmentation — Senior Developers
+ D(139): Senior Laravel, Node.js, React & Flutter engineers embedded in your team. Two-week paid trial, real timezone overlap, direct communication.
+ canon ['https://binary-fusion.com/services/team-augmentation/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Senior engineers who join your team — not a ticket'), ('h2', 'When this works'), ('h2', "How it's different from a body shop"), ('h3', 'Direct line'), ('h3', 'Your call'), ('h3', 'Senior, certified, core team'), ('h3', 'Two-week paid trial'), ('h2', 'What our engineers bring'), ('h3', 'Backend'), ('h3', 'Frontend'), ('h3', 'Mobile'), ('h3', 'Infrastructure'), ('h3', 'Fire Recruitment Australia'), ('h3', 'T-Ranz Rentals'), ('h2', 'The practical details'), ('h2', 'Questions we hear before the first call'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/services/team-augmentation/', 'og:title': 'Team Augmentation — Senior Developers', 'og:description': 'Senior Laravel, Node.js, React & Flutter engineers embedded ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None)]
+
+## solutions/training-and-assessment-platforms/index.html | words 734
+ T(51): LMS & Training Platform Development — Binary Fusion
+ D(135): Custom training & assessment platforms: exams, progress, coaching, certification & mobile apps. Proven with FRA and UK school networks.
+ canon ['https://binary-fusion.com/solutions/training-and-assessment-platforms/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Your training business deserves better than a cour'), ('h2', "You'll recognize this"), ('h2', 'What a serious training platform includes'), ('h3', 'Examinations that mirror the real thing'), ('h3', 'Structured journeys'), ('h3', 'Engagement mechanics that work'), ('h3', 'Coaching and sessions'), ('h3', 'Certification and compliance'), ('h3', 'Multi-organization architecture'), ('h3', 'Mobile apps'), ('h2', 'Proof, not promises'), ('h3', 'Fire Recruitment Australia'), ('h3', 'PQM for NSTN'), ('h2', 'How an engagement runs'), ('h2', 'Questions training businesses ask us'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/solutions/training-and-assessment-', 'og:title': 'LMS & Training Platform Development — Binary Fusion', 'og:description': 'Custom training & assessment platforms: exams, progress, coa', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', []), ('FAQPage', []), ('Service', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/clients/pqm.png', 'PQM for NSTN', '915', '325', 'lazy', None)]
+
+## work/index.html | words 343
+ T(28): Case Studies — Binary Fusion
+ D(144): Inside five live platforms: a recruitment LMS, a 107-vehicle rental system, a multi-tenant school SaaS, Dubai prop-tech & a US food marketplace.
+ canon ['https://binary-fusion.com/work/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'Platforms with real operations inside them.'), ('h3', 'Fire Recruitment Australia'), ('h3', 'T-Ranz Rentals'), ('h3', 'PQM for NSTN'), ('h3', 'Realbex'), ('h3', 'DoshEats'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/work/', 'og:title': 'Case Studies — Binary Fusion', 'og:description': 'Inside five live platforms: a recruitment LMS, a 107-vehicle', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia web', '1600', '1084', 'lazy', None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', 'lazy', None), ('/assets/img/clients/pqm.png', 'PQM for NSTN', '915', '325', 'lazy', None), ('/assets/img/clients/realbex.png', 'Realbex', '283', '63', 'lazy', None), ('/assets/img/clients/dosheats.png', 'DoshEats', '2000', '291', 'lazy', None)]
+
+## work/fire-recruitment-australia/index.html | words 761
+ T(42): Case Study: Fire Recruitment Australia LMS
+ D(134): How we built FRA's e-learning centre: timed exams, cognitive-training games, coaching & progress tracking across web, iOS and Android.
+ canon ['https://binary-fusion.com/work/fire-recruitment-australia/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', "The e-learning centre behind one of Australia's to"), ('h2', 'The situation'), ('h2', 'What we built'), ('h3', 'A guided journey, not a content dump.'), ('h3', 'An examination engine built for high stakes.'), ('h3', 'A cognitive-training arcade.'), ('h3', 'Everything else a candidate needs in one place.'), ('h2', 'Engineering notes'), ('h2', 'The outcome'), ('h2', 'Building a training or assessment platform?')]
+ OG: {'og:type': 'article', 'og:url': 'https://binary-fusion.com/work/fire-recruitment-australia/', 'og:title': 'Case Study: Fire Recruitment Australia LMS', 'og:description': "How we built FRA's e-learning centre: timed exams, cognitive", 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/clients/FireRecruitmentAustralia.webp', 'Fire Recruitment Australia', '154', '40', None, None), ('/assets/img/work/fra-dashboard.jpg', 'Fire Recruitment Australia stu', '1600', '1084', None, None), ('/assets/img/work/fra-ios-1.jpg', 'Fire Recruitment Australia iOS', '600', '1290', 'lazy', None), ('/assets/img/work/fra-ios-2.jpg', 'Fire Recruitment Australia iOS', '600', '1269', 'lazy', None), ('/assets/img/work/fra-ios-3.jpg', 'Fire Recruitment Australia iOS', '600', '1267', 'lazy', None)]
+
+## work/t-ranz/index.html | words 792
+ T(42): Case Study: T-Ranz Vehicle Rental Platform
+ D(139): A custom rental operations system: 107-vehicle fleet, seasonal rate engine, reconciliation & a 90-column report builder. Client since 2023.
+ canon ['https://binary-fusion.com/work/t-ranz/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'The operations platform behind a 107-vehicle renta'), ('h2', 'The situation'), ('h2', 'What we built'), ('h3', 'A reservation pipeline, end to end.'), ('h3', 'Fleet management with real depth.'), ('h3', 'A pricing engine that understands seasons.'), ('h3', 'The financial plumbing.'), ('h3', 'A report builder instead of report requests.'), ('h3', 'Run like a real system.'), ('h2', 'Engineering notes'), ('h2', 'The outcome'), ('h2', 'Running an operations-heavy business on workaround')]
+ OG: {'og:type': 'article', 'og:url': 'https://binary-fusion.com/work/t-ranz/', 'og:title': 'Case Study: T-Ranz Vehicle Rental Platform', 'og:description': 'A custom rental operations system: 107-vehicle fleet, season', 'og:image': 'https://binary-fusion.com/assets/img/work/tranz-og.jpg', 'og:image:width': '1200', 'og:image:height': '630', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/clients/t-ranz.webp', 'T-Ranz Rentals', '176', '40', None, None), ('/assets/img/work/tranz-site.jpg', 'T-Ranz Rentals customer bookin', '1440', '1900', None, None), ('/assets/img/clients/t-ranz.webp', 'T-Ranz Rentals', '110', '34', 'lazy', None)]
+
+## work/pqm-nstn/index.html | words 596
+ T(42): Case Study: PQM Multi-Tenant Training SaaS
+ D(133): A safeguarding-training SaaS for UK schools: three portals, self-serve registration, Stripe subscriptions & verifiable certification.
+ canon ['https://binary-fusion.com/work/pqm-nstn/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'A multi-tenant SaaS platform for safeguarding trai'), ('h2', 'The situation'), ('h2', 'What we built'), ('h3', 'Three portals on one multi-tenant core.'), ('h3', 'Self-serve growth machinery.'), ('h3', 'Compliance you can prove.'), ('h2', 'Engineering notes'), ('h2', 'The outcome'), ('h2', 'Building a training, certification, or compliance ')]
+ OG: {'og:type': 'article', 'og:url': 'https://binary-fusion.com/work/pqm-nstn/', 'og:title': 'Case Study: PQM Multi-Tenant Training SaaS', 'og:description': 'A safeguarding-training SaaS for UK schools: three portals, ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/clients/pqm.png', 'PQM for NSTN', '113', '40', None, None)]
+
+## work/realbex/index.html | words 481
+ T(44): Case Study: Realbex Dubai Prop-Tech Platform
+ D(115): A UAE real-estate platform on official rails: UAEPass national ID login and Dubai Land Department data integration.
+ canon ['https://binary-fusion.com/work/realbex/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'A property platform built on government-grade inte'), ('h2', 'The situation'), ('h2', 'What we built'), ('h3', 'UAEPass authentication'), ('h3', 'DLD integration'), ('h3', 'The product on top'), ('h2', 'Engineering notes'), ('h2', 'The outcome'), ('h2', 'Building a platform that depends on a hard integra')]
+ OG: {'og:type': 'article', 'og:url': 'https://binary-fusion.com/work/realbex/', 'og:title': 'Case Study: Realbex Dubai Prop-Tech Platform', 'og:description': 'A UAE real-estate platform on official rails: UAEPass nation', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/clients/realbex.png', 'Realbex', '180', '40', None, None)]
+
+## work/dosheats/index.html | words 501
+ T(46): Case Study: DoshEats Food Delivery Marketplace
+ D(130): A three-sided US food-ordering ecosystem: customer web & iOS apps, restaurant onboarding and a delivery-operations admin platform.
+ canon ['https://binary-fusion.com/work/dosheats/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'A food-ordering marketplace, from restaurant onboa'), ('h2', 'The situation'), ('h2', 'What we built'), ('h3', 'For customers'), ('h3', 'For restaurants'), ('h3', 'For the operator'), ('h2', 'Engineering notes'), ('h2', 'The outcome'), ('h2', 'Building a marketplace?')]
+ OG: {'og:type': 'article', 'og:url': 'https://binary-fusion.com/work/dosheats/', 'og:title': 'Case Study: DoshEats Food Delivery Marketplace', 'og:description': 'A three-sided US food-ordering ecosystem: customer web & iOS', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None), ('/assets/img/clients/dosheats.png', 'DoshEats', '275', '40', None, None)]
+
+## how-we-work/index.html | words 740
+ T(41): How We Work — Process & Engagement Models
+ D(130): Four engagement models, a five-phase process, weekly demos, and ownership in writing: your repo, your cloud, your IP from day one.
+ canon ['https://binary-fusion.com/how-we-work/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'No mystery between the handshake and the launch.'), ('h2', 'Four ways to engage'), ('h3', 'Fixed-scope build.'), ('h3', 'Dedicated product team.'), ('h3', 'Team augmentation.'), ('h3', 'Support & evolution.'), ('h2', 'The process, phase by phase'), ('h3', 'Discovery1–2 weeks'), ('h3', 'Design2–4 weeks'), ('h3', 'Buildthe bulk'), ('h3', 'Launch'), ('h3', 'Run'), ('h2', 'What working with us is actually like'), ('h2', 'Ownership and security, in writing'), ('h2', 'What it costs'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/how-we-work/', 'og:title': 'How We Work — Process & Engagement Models', 'og:description': 'Four engagement models, a five-phase process, weekly demos, ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
+
+## about/index.html | words 692
+ T(19): About Binary Fusion
+ D(140): Founded 2020 in Dhaka with offices in Australia and the US. A deliberately small senior team — certified, product-minded, and built to stay.
+ canon ['https://binary-fusion.com/about/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', 'A deliberately small team that ships like a big on'), ('h2', 'The story'), ('h2', 'Why we stay small'), ('h2', 'We build products of our own'), ('h2', 'What we hold ourselves to'), ('h3', 'Ownership.'), ('h3', 'Clarity.'), ('h3', 'Longevity.'), ('h3', 'Craft.'), ('h2', 'Where we are'), ('h2', "Tell us what you're building.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/about/', 'og:title': 'About Binary Fusion', 'og:description': 'Founded 2020 in Dhaka with offices in Australia and the US. ', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
+
+## contact/index.html | words 381
+ T(21): Contact Binary Fusion
+ D(141): Tell us what you're building. A human reply within one business day, a 30-minute call with an engineer, and a written proposal — not a pitch.
+ canon ['https://binary-fusion.com/contact/'] robots None lang en theme ['#FAFAF7']
+ H: [('h1', "Tell us what you're building."), ('h2', 'What happens after you hit send')]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/contact/', 'og:title': 'Contact Binary Fusion', 'og:description': "Tell us what you're building. A human reply within one busin", 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'og:image:width': '1600', 'og:image:height': '1084', 'og:site_name': 'Binary Fusion', 'og:locale': 'en_US', 'twitter:card': 'summary_large_image'}
+ LD types: [('BreadcrumbList', [])]
+ head: [('icon', '/favicon.svg', None), ('apple-touch-icon', '/apple-touch-icon.png', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
+
+## 404.html | words 215
+ T(30): Page not found — Binary Fusion
+ D(49): The page you were looking for could not be found.
+ canon [] robots ['noindex'] lang en theme None
+ H: [('h1', "This page isn't here.")]
+ OG: {'og:type': 'website', 'og:url': 'https://binary-fusion.com/404.html', 'og:title': 'Page not found — Binary Fusion', 'og:description': 'The page you were looking for could not be found.', 'og:image': 'https://binary-fusion.com/assets/img/work/fra-dashboard.jpg', 'twitter:card': 'summary_large_image'}
+ LD types: []
+ head: [('icon', '/favicon.svg', None), ('preconnect', 'https://fonts.googleapis.com', None), ('preconnect', 'https://fonts.gstatic.com', None), ('stylesheet', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', None), ('stylesheet', '/assets/css/styles.css?v=12', None)]
+ imgs: [('/assets/img/brand/logo-cropped.svg', 'Binary Fusion', '157', '40', None, None)]
