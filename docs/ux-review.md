@@ -538,3 +538,18 @@ Fixed and re-verified in Chromium (axe now clean on Home, Services, Training, Co
 | Labels (m-04, m-05, "See: …") | ✗ skipped | "See: Fire Recruitment Australia" and "Details" are verbatim in the copy doc. Renaming needs owner sign-off on the copy. |
 
 Still open: B-01, B-02 (need a form endpoint and a scheduler account), M-01–M-04, M-12–M-14, and the remaining Minor/Polish items.
+
+### Majors applied (15 Dec 2026, second pass)
+
+Re-verified in Chromium: axe is clean on Home, Services, FRA case study, Contact, About and How We Work; no sideways scroll at 320 px on six sampled pages.
+
+| Item | Status | Change |
+|---|---|---|
+| M-01 | ✅ | Process rail is scroll-mapped again (`main.js`): the fill follows scroll progress and each number ticks slate → blue as the fill reaches it. The hover-only stepper and the blue card fill are gone. Without JS or under reduced motion the rail is fully drawn. Below 1024 px the horizontal rail is hidden and steps light as they scroll into view. The dead `.process-line` code is removed. |
+| M-02 | ✅ | Removed the CSS breathe and float on the hero mark (WebGL already floats), the phone float and the plus-icon rotate. Service mini-card stagger capped at 3. Running animations on Home are now only the orbs, the auto-pans and the approved T-Ranz rail. |
+| M-03 | ✅ | One sweep geometry (pill, 46 px arrow circle) for every primary and secondary sweep button. `.cta-btn`, `.spx-cta`, `.feat-cta` and `.hww-cta` are deleted; their buttons use `.btn--primary` / `.btn--secondary` + `.btn--sweep`. |
+| M-04 | ✅ | `.glass` keeps the inset highlight only (no drop shadow). Card radii use `--radius-card` (14 px); the chip row is 14 px. The gradient glow behind the light-section build shot is removed. Remaining shadows are on screenshot and phone frames only. |
+| M-08 | ✅ | Contact hero is shorter on phones (`.phero--tight`); the form card now starts at 542 px on a 390×844 screen. |
+| M-12 | ✅ | `.page-h1` matches the H1 token: 600, `clamp(2.6rem,5vw,4.75rem)`, −0.02em. `.feat-stat strong` is 600. |
+| M-13 | ◐ | 39 off-scale padding/margin/gap values snapped to the scale (18→16, 20/22/26→24, 28/36→32, 40/44→48, 56→64), and the inline `margin-top:56px` is now a class. Values of 10, 12 and 14 px inside small components (chips, pills, icon gaps) are left as they are. |
+| M-14 | → | Handled on the `seo-perf-fixes` branch (deferred hero script, self-hosted fonts, WebP fallback). |
