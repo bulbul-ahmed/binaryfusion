@@ -2132,6 +2132,10 @@ a.icard:hover, .icard:has(a):hover { transform: translateY(-2px); }
 .form-foot p { margin: 0; font-size: 15px; }
 .form-status { margin: 24px 0 0; padding: 16px 24px; border-radius: var(--radius-btn); background: rgba(0, 122, 191, 0.08); color: var(--ink); font-size: 16px; }
 .form-status[hidden] { display: none; }
+/* placeholder notice while no endpoint is wired — reads as a warning, not a success */
+.form-status--notice { background: rgba(11, 18, 32, 0.04); border: 1px solid var(--border); color: var(--slate); }
+.form-status--notice strong { color: var(--ink); font-weight: 600; }
+.form-status--notice a { color: var(--accent-text); }
 .steps { display: grid; gap: 24px; counter-reset: s; margin-bottom: 48px; }
 .steps li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; font-size: 16px; counter-increment: s; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0, 122, 191, 0.4); color: var(--brand-blue); font-size: 14px; font-weight: 600; }

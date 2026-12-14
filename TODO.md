@@ -64,7 +64,12 @@ placeholder `<svg>` for the commented `<img>` and remove `hidden` from the wrapp
 ## Site-wide wiring
 
 - [ ] **Contact form endpoint** — `/contact/` form posts to `action="#"`; client-side
-      validation + on-page confirmation only. Wire Formspree / HubSpot / own endpoint.
+      validation only, NOTHING is sent. Wire Formspree / HubSpot / own endpoint, then
+      restore a real success message in `contact/index.html` (`.form-status`) and drop
+      the `action === "#"` placeholder branch in `assets/js/main.js`.
+      Until then the form tells the visitor plainly that it is not connected and points
+      them at `sales@binary-fusion.com` (was a fake "message sent" confirmation).
+      No spam protection yet either — add a honeypot + rate limit with the endpoint.
 - [ ] **Booking link** — "Book a 30-minute intro call" on `/contact/` is a `mailto:`;
       swap for Calendly (or similar). All other "Book" CTAs go to `/contact/`.
 - [ ] **Content review** — see `docs/content-review.md` for full findings, owner questions and

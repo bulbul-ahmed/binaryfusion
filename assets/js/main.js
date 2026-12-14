@@ -272,18 +272,11 @@
       });
       if (firstBad) { e.preventDefault(); firstBad.focus(); return; }
       if (form.getAttribute("action") === "#") {
+        /* No endpoint wired yet: say so plainly rather than faking a success state.
+           The answers stay in the fields so the visitor can copy them into an email. */
         e.preventDefault();
-        var btn = form.querySelector("[type=submit]");
-        var label = btn ? btn.textContent : "";
-        if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.classList.add("is-busy"); btn.textContent = "Sending\u2026"; }
-        /* placeholder until the endpoint is wired — min 400ms so the state never flickers */
-        setTimeout(function () {
-          if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.classList.remove("is-busy"); btn.textContent = label; }
-          var status = form.querySelector(".form-status");
-          if (status) { status.hidden = false; status.focus(); }
-          form.reset();
-          tried = false;
-        }, 600);
+        var status = form.querySelector(".form-status");
+        if (status) { status.hidden = false; status.focus(); }
       }
     });
   }
