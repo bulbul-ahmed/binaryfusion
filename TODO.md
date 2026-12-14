@@ -28,15 +28,30 @@ location. Nothing bracketed is visible on any page. Resolve before publishing.
       no posts available, section renders heading + All insights link only. Wire feed
       or hardcode three real titles. (Section 10)
 - [x] **og:image** — now points at the real `/assets/img/work/fra-dashboard.jpg` (all pages).
+- [ ] **Hero H1 deviates from copy doc** — "Where global enterprises forge what's next." (owner-
+      approved) vs copy-doc "We build the software your business runs on."; no subline. Strategy
+      §1.1 avoids "enterprise" as a noun. Owner to reconfirm. (Section 1)
+- [ ] **Trusted-by logo marquee** — 11 logos under "Platforms live in production" (heading not in
+      copy doc). Need permission per logo; 5 (Driveways, Aargon, dAtoComm, Yum2Go, Pediatric) have
+      no case study. (Trusted-by strip)
+- [ ] **"What we do" headline** — "Five ways to put a senior team on your roadmap." not in copy
+      doc. Confirm. (Section 5)
+- [ ] **FRA featured headline** — "The e-learning centre that gets candidates hired." not in copy
+      doc and claims an outcome with no metric. Confirm or revert to copy-doc H2. (Section 4)
+- [ ] **FRA "6 core course modules" stat** — case study names 7 modules. Confirm number. (Section 4)
+- [ ] **FRA store badges** — now `hidden` until real App Store / Google Play URLs exist; unhide
+      `.feat-badges` when added. (Section 4)
+- [ ] **Insights blurb** — "Notes from the build." + blurb not in copy doc. Confirm. (Section 10)
 
 ## Screenshots — `/assets/img/work/` (all pages)
 
-All ten slots render inline-SVG placeholders until real files are dropped in, then
-swap each placeholder `<svg>` for the commented `<img>` (explicit width/height, lazy
-below the fold):
+Placeholder frames are now **hidden** (`hidden` attribute + `<!-- hidden until … -->`
+comment) so no grey box or filename label shows. When a real file lands: swap the
+placeholder `<svg>` for the commented `<img>` and remove `hidden` from the wrapper
+(`.autopan-wrap` on PQM/Realbex/DoshEats, `figure.shot` on FRA/T-Ranz):
 
-- [ ] `fra-dashboard.png` — home hero (front frame), featured auto-pan, what-we-build card, og:image
-- [ ] `tranz-dashboard.png` — home hero (rear frame)
+- [x] `fra-dashboard.jpg` — live (featured auto-pan, case hero, cards, og:image)
+- [ ] `tranz-dashboard.png` — T-Ranz admin dashboard; should replace the customer-site hero on `/work/t-ranz/`
 - [ ] `tranz-vehicles.png` — what-we-build card
 - [ ] `pqm-platform.png` — what-we-build card
 - [ ] `dosheats-app.png` — what-we-build card
@@ -52,6 +67,8 @@ below the fold):
       validation + on-page confirmation only. Wire Formspree / HubSpot / own endpoint.
 - [ ] **Booking link** — "Book a 30-minute intro call" on `/contact/` is a `mailto:`;
       swap for Calendly (or similar). All other "Book" CTAs go to `/contact/`.
+- [ ] **Content review** — see `docs/content-review.md` for full findings, owner questions and
+      remaining (non-quick-win) fixes.
 - [ ] **Privacy policy** (+ terms) — not in copy doc; needed before the form collects
       data (UK/EU GDPR, AU Privacy Act). Owner/legal to supply; add footer link.
 - [x] `sitemap.xml`, `robots.txt`, `404.html` built (404 copy not in doc — confirm).
@@ -96,7 +113,6 @@ below the fold):
 - [ ] Admin platform screenshots (`tranz-dashboard`, `tranz-vehicles`, `tranz-report`) —
       block currently shows public customer site captures (14 Dec 2026); swap or add
       when owner supplies admin captures
-- [ ] `/work/t-ranz/` case study page not built yet — CTA links to it
 
 ## SEO (see `docs/seo-plan.md`)
 

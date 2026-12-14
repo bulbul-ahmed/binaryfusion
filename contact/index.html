@@ -22,10 +22,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=13">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://binary-fusion.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://binary-fusion.com/contact/"}]}
   </script>
+  <noscript><style>
+    /* no JS: the menu button can't open the drawer, so show the nav links inline under the header */
+    @media (max-width: 1023px) {
+      .menu-btn { display: none !important; }
+      #drawer[hidden] { display: block !important; position: static; padding: 112px 24px 0; opacity: 1; transform: none; background: var(--paper); }
+    }
+    .hero-mark-fallback[hidden] { display: block !important; }
+  </style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +48,7 @@
               Services
               <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg>
             </button>
-            <ul class="sub glass">
+            <ul class="sub">
               <li><a href="/services/custom-software-development/">Custom Software Development</a></li>
               <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
               <li><a href="/services/ui-ux-design/">UI/UX Design</a></li>
@@ -139,7 +147,7 @@
               <div class="form-field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="field-error" id="name-err">Please enter your name.</p></div>
               <div class="form-field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="field-error" id="email-err">Please enter a valid email address.</p></div>
               </div>
-              <div class="form-field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization"><p class="field-error" id="company-err"></p></div>
+              <div class="form-field"><label for="company">Company <span class="opt">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"><p class="field-error" id="company-err"></p></div>
               <div class="form-row">
               <div class="form-field"><label for="building">What are you building?</label><select id="building" name="building" required aria-describedby="building-err"><option value="">Select…</option><option>Web platform</option><option>Mobile app</option><option>SaaS product</option><option>LMS or training platform</option><option>Booking or operations system</option><option>AI feature</option><option>Team augmentation</option><option>Something else</option></select><p class="field-error" id="building-err">Please choose one.</p></div>
               <div class="form-field"><label for="budget">Budget range</label><select id="budget" name="budget" required aria-describedby="budget-err"><option value="">Select…</option><option>Under $10k</option><option>$10–25k</option><option>$25–75k</option><option>$75–200k</option><option>$200k+</option><option>Not sure yet</option></select><p class="field-error" id="budget-err">Please choose one.</p></div>
@@ -231,6 +239,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>
