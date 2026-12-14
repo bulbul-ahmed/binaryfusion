@@ -173,7 +173,7 @@ AI features that hold up after the demo: assistants grounded in your data, docum
 → AI development & integration
 
 **Team Augmentation**
-Senior Laravel, Node.js, and Flutter engineers who slot into your existing team and process. Direct communication, real overlap with your timezone, and a trial period so the risk is ours first.
+Senior Laravel, Node.js, React, and Flutter engineers who slot into your existing team and process. Direct communication, real overlap with your timezone, and a trial period so the risk is ours first.
 → Team augmentation
 
 *(Closing CTA block)*
@@ -691,7 +691,7 @@ Your content lives on a course platform that was built for selling videos, not r
 
 **H2: How an engagement runs**
 
-A 30-minute call, then a short discovery where we map your program — modules, assessments, pricing tiers, coaching, certificates — into a written scope. Design before code; a staging link from week one; a working demo every Friday. First production versions typically ship in 12–24 weeks, and you own the code, the cloud account, and the IP throughout. After launch, most clients keep us on for new modules — the way FRA still does, years in.
+A 30-minute call, then a short discovery where we map your program — modules, assessments, pricing tiers, coaching, certificates — into a written scope. Design before code; a staging link from week one; a working demo every week. First production versions typically ship in 12–24 weeks, and you own the code, the cloud account, and the IP throughout. After launch, most clients keep us on for new modules — the way FRA still does, years in.
 
 **H2: Questions training businesses ask us**
 
