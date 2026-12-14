@@ -161,36 +161,42 @@
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* Process line draw — stroke-dashoffset mapped to scroll progress.
-     No-JS / reduced-motion: CSS default leaves the line fully drawn. */
+  /* Process rail — fill mapped to scroll progress; step numbers tick slate → blue
+     as the fill reaches them. No-JS / reduced-motion: CSS default is fully drawn. */
   var process = document.querySelector(".process");
-  var draw = document.querySelector(".process-line .draw");
-  if (process && draw && !reduceMotion) {
-    var steps = process.querySelectorAll(".process-steps li");
-    draw.style.strokeDashoffset = 100;
-    var ticking = false;
-    var update = function () {
-      ticking = false;
+  var procFill = process && process.querySelector(".proc-fill");
+  if (procFill && !reduceMotion) {
+    var procRail = procFill.parentNode;
+    var procSteps = [].slice.call(process.querySelectorAll(".process-steps li"));
+    document.documentElement.classList.add("proc-live");
+    var procTicking = false;
+    var procUpdate = function () {
+      procTicking = false;
       var rect = process.getBoundingClientRect();
       var vh = window.innerHeight;
       var p = (vh * 0.85 - rect.top) / (rect.height + vh * 0.35);
       p = Math.max(0, Math.min(1, p));
-      draw.style.strokeDashoffset = 100 * (1 - p);
-      steps.forEach(function (li, i) {
-        li.classList.toggle("is-done", p >= (i + 0.5) / steps.length);
+      var rr = procRail.getBoundingClientRect();
+      var stacked = procSteps.length > 1 &&
+        procSteps[1].getBoundingClientRect().top > procSteps[0].getBoundingClientRect().top + 8;
+      procFill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      procSteps.forEach(function (li, i) {
+        var done;
+        if (stacked) {
+          done = li.getBoundingClientRect().top < vh * 0.8;
+        } else {
+          var b = li.querySelector(".process-num").getBoundingClientRect();
+          done = rr.left + rr.width * p >= (b.left + b.right) / 2;
+        }
+        li.classList.toggle("is-done", done);
       });
     };
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
-    update();
+    var procQueue = function () {
+      if (!procTicking) { procTicking = true; requestAnimationFrame(procUpdate); }
+    };
+    window.addEventListener("scroll", procQueue, { passive: true });
+    window.addEventListener("resize", procQueue, { passive: true });
+    procUpdate();
   }
 
   /* ===== Hero 3D mark — mouse-controlled tilt (idle sway is CSS) ===== */
